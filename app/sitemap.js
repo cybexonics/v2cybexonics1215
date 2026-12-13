@@ -62,6 +62,30 @@ export default function sitemap() {
             priority: 0.9,
         },
         {
+            url: "https://www.cybexonics.com/website-development-company-baramati",
+            lastModified: new Date(),
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: "https://www.cybexonics.com/app-development-company-baramati",
+            lastModified: new Date(),
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: "https://www.cybexonics.com/seo-services-baramati",
+            lastModified: new Date(),
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: "https://www.cybexonics.com/website-for-small-business-baramati",
+            lastModified: new Date(),
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
             url: "https://www.cybexonics.com/contact",
             lastModified: new Date(),
             changeFrequency: "monthly",

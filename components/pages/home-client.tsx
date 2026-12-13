@@ -65,7 +65,7 @@ const faqSchema = {
       name: "How long does it take to build a website?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A standard business website takes 2–4 weeks. Complex web applications and SaaS platforms take 6–12 weeks depending on features.",
+        text: "A standard website takes 7 days. Complex or premium websites take up to 15 to 21 days depending on features.",
       },
     },
     {
@@ -327,6 +327,44 @@ export default function HomeClient() {
               </Button>
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Regional Baramati Services Strip */}
+      <section
+        aria-label="Baramati and regional services"
+        className="border-t border-black/5 dark:border-white/10 bg-[var(--section-grey)] py-6 px-4 sm:px-6 lg:px-8 transition-colors duration-300"
+      >
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-sm">
+          <p className="font-medium text-[#1D1D1F] dark:text-white">
+            Serving Baramati, Indapur, Daund, Phaltan, Satara and Pune:
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[#6E6E73] dark:text-[#A1A1A6]">
+            <Link
+              href="/website-development-company-baramati"
+              className="hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 transition-colors"
+            >
+              Website Development Company in Baramati
+            </Link>
+            <Link
+              href="/app-development-company-baramati"
+              className="hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 transition-colors"
+            >
+              App Development Company in Baramati
+            </Link>
+            <Link
+              href="/seo-services-baramati"
+              className="hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 transition-colors"
+            >
+              SEO Services in Baramati
+            </Link>
+            <Link
+              href="/website-for-small-business-baramati"
+              className="hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 transition-colors"
+            >
+              Website for Small Business in Baramati
+            </Link>
+          </div>
         </div>
       </section>
 

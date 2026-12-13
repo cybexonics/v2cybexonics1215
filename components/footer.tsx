@@ -26,10 +26,29 @@ export default function Footer() {
     { name: "UI/UX Design", href: "/services" },
   ]
 
+  const baramatiLinks = [
+    {
+      name: "Website Development Company in Baramati",
+      href: "/website-development-company-baramati",
+    },
+    {
+      name: "App Development Company in Baramati",
+      href: "/app-development-company-baramati",
+    },
+    {
+      name: "SEO Services in Baramati",
+      href: "/seo-services-baramati",
+    },
+    {
+      name: "Website for Small Business in Baramati",
+      href: "/website-for-small-business-baramati",
+    },
+  ]
+
   return (
     <footer className="bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -114,6 +133,28 @@ export default function Footer() {
                 <li key={service.name}>
                   <Link href={service.href} className="text-gray-300 hover:text-red-500 transition-colors duration-200">
                     {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Baramati */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            viewport={{ once: true }}
+          >
+            <h4 className="text-lg font-semibold mb-4">Baramati</h4>
+            <ul className="space-y-2.5 text-sm">
+              {baramatiLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-gray-300 hover:text-red-500 transition-colors duration-200 leading-snug inline-block"
+                  >
+                    {item.name}
                   </Link>
                 </li>
               ))}

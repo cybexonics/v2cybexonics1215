@@ -10,7 +10,8 @@ import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { ArrowRight, Globe, ShieldCheck, Sparkles, Users, CheckCircle2 } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Globe, MapPin, ShieldCheck, Sparkles, Users, CheckCircle2 } from "lucide-react"
 import SchemaMarkup from "@/components/SchemaMarkup"
 
 const whyCards = [
@@ -313,6 +314,79 @@ export default function IndiaClient() {
                 >
                   Get Quote
                 </Button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="baramati-services" className="border-t border-white/10 bg-slate-900/95 py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center">
+            <p className="inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.24em] text-red-400">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              <span>Pencil Chowk, Baramati</span>
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">
+              Our services in Baramati
+            </h2>
+            <p className="mt-4 max-w-2xl mx-auto text-slate-400">
+              Dedicated local pages for businesses across Baramati, Indapur, Daund, Phaltan, Satara and Pune.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: "Website Development Company in Baramati",
+                description:
+                  "Fast, SEO-ready business websites, e-commerce stores and custom portals with GST invoicing.",
+                href: "/website-development-company-baramati",
+              },
+              {
+                title: "App Development Company in Baramati",
+                description:
+                  "Android and iOS apps designed, built and published on the Play Store and App Store.",
+                href: "/app-development-company-baramati",
+              },
+              {
+                title: "SEO Services in Baramati",
+                description:
+                  "Local SEO, Google Business Profile, technical fixes and AEO/GEO with honest monthly reports.",
+                href: "/seo-services-baramati",
+              },
+              {
+                title: "Website for Small Business in Baramati",
+                description:
+                  "Simple, mobile-first websites with WhatsApp and Google Maps for shops, clinics and local firms.",
+                href: "/website-for-small-business-baramati",
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={item.href}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.08 }}
+                className="h-full"
+              >
+                <Link
+                  href={item.href}
+                  className="group flex h-full flex-col justify-between rounded-[28px] border border-white/10 bg-slate-950/90 p-7 shadow-xl shadow-black/20 transition-all hover:border-red-500/40 hover:-translate-y-1"
+                >
+                  <div>
+                    <h3 className="text-xl font-semibold text-white group-hover:text-red-300 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-400">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-red-400">
+                    <span>Explore service</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </div>

@@ -10,11 +10,15 @@ import { usePathname } from "next/navigation"
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false)
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false)
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false)
   const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false)
   const [isRegionDropdownOpen, setIsRegionDropdownOpen] = useState(false)
   const [hoveredItem, setHoveredItem] = useState<string | null>(null)
   const pathname = usePathname()
+  const servicesDropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const servicesDropdownRef = useRef<HTMLDivElement | null>(null)
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const regionDropdownRef = useRef<HTMLDivElement | null>(null)
 
@@ -29,12 +33,14 @@ export default function Navigation() {
   // Close menus on route change
   useEffect(() => {
     setIsMobileMenuOpen(false)
+    setIsServicesDropdownOpen(false)
+    setIsMobileServicesOpen(false)
     setIsAboutDropdownOpen(false)
     setIsMobileAboutOpen(false)
     setIsRegionDropdownOpen(false)
   }, [pathname])
 
-  // Close region dropdown on click outside
+  // Close dropdowns on click outside or Escape key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -43,17 +49,41 @@ export default function Navigation() {
       ) {
         setIsRegionDropdownOpen(false)
       }
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsServicesDropdownOpen(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsServicesDropdownOpen(false)
+        setIsAboutDropdownOpen(false)
+        setIsRegionDropdownOpen(false)
+        setIsMobileMenuOpen(false)
+      }
     }
     document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
   }, [])
 
-  // Top-level nav: exactly 5 items
+  // Top-level nav: exactly 5 items (Home, Services dropdown, Portfolio, Pricing, About dropdown)
   const mainNavItems = [
     { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Pricing", href: "/pricing" },
+  ]
+
+  const servicesDropdownItems = [
+    { name: "Website Development", href: "/website-development-company-baramati" },
+    { name: "Mobile Apps", href: "/app-development-company-baramati" },
+    { name: "SEO", href: "/seo-services-baramati" },
+    { name: "Areas We Serve", href: "/india" },
   ]
 
   const aboutDropdownItems = [
@@ -70,12 +100,37 @@ export default function Navigation() {
   const isUk = pathname === "/uk" || pathname.startsWith("/uk/")
   const currentRegion = isUk ? regions[1] : regions[0]
 
+  const isServicesActive = [
+    "/services",
+    "/website-development-company-baramati",
+    "/app-development-company-baramati",
+    "/seo-services-baramati",
+    "/website-for-small-business-baramati",
+    "/india",
+  ].some((path) => pathname.startsWith(path))
+
   const isAboutActive = ["/about", "/careers", "/blog"].some((path) =>
     pathname.startsWith(path)
   )
 
+  const handleMouseEnterServices = () => {
+    if (servicesDropdownTimeoutRef.current)
+      clearTimeout(servicesDropdownTimeoutRef.current)
+    setIsAboutDropdownOpen(false)
+    setHoveredItem("Services")
+    setIsServicesDropdownOpen(true)
+  }
+
+  const handleMouseLeaveServices = () => {
+    servicesDropdownTimeoutRef.current = setTimeout(() => {
+      setIsServicesDropdownOpen(false)
+      setHoveredItem((prev) => (prev === "Services" ? null : prev))
+    }, 120)
+  }
+
   const handleMouseEnterAbout = () => {
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current)
+    setIsServicesDropdownOpen(false)
     setHoveredItem("About")
     setIsAboutDropdownOpen(true)
   }
@@ -122,12 +177,161 @@ export default function Navigation() {
             <nav
               className="hidden lg:flex items-center space-x-1 relative py-1"
               onMouseLeave={() => {
-                if (!isAboutDropdownOpen) {
+                if (!isAboutDropdownOpen && !isServicesDropdownOpen) {
                   setHoveredItem(null)
                 }
               }}
             >
-              {mainNavItems.map((item) => {
+              {/* Home */}
+              {(() => {
+                const homeItem = mainNavItems[0]
+                const isHovered = hoveredItem === homeItem.name
+                const isActive = pathname === homeItem.href
+                return (
+                  <Link
+                    key={homeItem.name}
+                    href={homeItem.href}
+                    onMouseEnter={() => {
+                      setIsAboutDropdownOpen(false)
+                      setIsServicesDropdownOpen(false)
+                      setHoveredItem(homeItem.name)
+                    }}
+                    className={`relative px-3.5 py-1.5 text-[13px] tracking-[-0.01em] transition-colors duration-150 ${
+                      isActive
+                        ? "text-neutral-950 font-semibold"
+                        : "text-neutral-600 hover:text-neutral-950 font-medium"
+                    }`}
+                  >
+                    {isHovered && (
+                      <motion.div
+                        layoutId="nav-crystal-square"
+                        className="absolute inset-0 rounded-xl pointer-events-none overflow-hidden backdrop-blur-xl"
+                        style={{
+                          background:
+                            "linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,242,245,0.85) 50%, rgba(225,230,238,0.75) 100%)",
+                          boxShadow:
+                            "0 6px 18px -2px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 0 rgba(255, 255, 255, 1), inset 0 -1px 0 0 rgba(148, 163, 184, 0.35)",
+                          border: "1px solid rgba(148, 163, 184, 0.45)",
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 450,
+                          damping: 30,
+                          mass: 0.65,
+                        }}
+                      >
+                        <div className="absolute inset-x-2 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-100" />
+                        <div className="absolute -inset-full bg-[linear-gradient(60deg,transparent_35%,rgba(255,255,255,0.8)_50%,transparent_65%)] opacity-60" />
+                        <div className="absolute inset-y-1 left-0 w-[1px] bg-white/80" />
+                        <div className="absolute inset-y-1 right-0 w-[1px] bg-black/10" />
+                      </motion.div>
+                    )}
+                    {isActive && !isHovered && (
+                      <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-red-600 rounded-full shadow-[0_0_6px_rgba(220,38,38,0.5)]" />
+                    )}
+                    <span className="relative z-10">{homeItem.name}</span>
+                  </Link>
+                )
+              })()}
+
+              {/* 2nd Item: Services Dropdown on Desktop */}
+              <div
+                ref={servicesDropdownRef}
+                className="relative"
+                onMouseEnter={handleMouseEnterServices}
+                onMouseLeave={handleMouseLeaveServices}
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIsServicesDropdownOpen(!isServicesDropdownOpen)
+                  }
+                  className={`relative flex items-center gap-1 px-3.5 py-1.5 text-[13px] tracking-[-0.01em] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-xl ${
+                    isServicesActive
+                      ? "text-neutral-950 font-semibold"
+                      : "text-neutral-600 hover:text-neutral-950 font-medium"
+                  }`}
+                  aria-expanded={isServicesDropdownOpen}
+                  aria-haspopup="true"
+                >
+                  {(hoveredItem === "Services" || isServicesDropdownOpen) && (
+                    <motion.div
+                      layoutId="nav-crystal-square"
+                      className="absolute inset-0 rounded-xl pointer-events-none overflow-hidden backdrop-blur-xl"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,242,245,0.85) 50%, rgba(225,230,238,0.75) 100%)",
+                        boxShadow:
+                          "0 6px 18px -2px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 0 rgba(255, 255, 255, 1), inset 0 -1px 0 0 rgba(148, 163, 184, 0.35)",
+                        border: "1px solid rgba(148, 163, 184, 0.45)",
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 450,
+                        damping: 30,
+                        mass: 0.65,
+                      }}
+                    >
+                      <div className="absolute inset-x-2 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-100" />
+                      <div className="absolute -inset-full bg-[linear-gradient(60deg,transparent_35%,rgba(255,255,255,0.8)_50%,transparent_65%)] opacity-60" />
+                      <div className="absolute inset-y-1 left-0 w-[1px] bg-white/80" />
+                      <div className="absolute inset-y-1 right-0 w-[1px] bg-black/10" />
+                    </motion.div>
+                  )}
+
+                  {isServicesActive &&
+                    hoveredItem !== "Services" &&
+                    !isServicesDropdownOpen && (
+                      <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-red-600 rounded-full shadow-[0_0_6px_rgba(220,38,38,0.5)]" />
+                    )}
+
+                  <span className="relative z-10">Services</span>
+                  <ChevronDown
+                    className={`relative z-10 w-3.5 h-3.5 text-neutral-500 transition-transform duration-200 ${
+                      isServicesDropdownOpen ? "rotate-180 text-neutral-900" : ""
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {isServicesDropdownOpen && (
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50">
+                      <motion.div
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="w-56 p-1.5 bg-white/95 backdrop-blur-2xl rounded-2xl border border-neutral-200/90 shadow-[0_14px_36px_-6px_rgba(0,0,0,0.14),0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden"
+                      >
+                        <div className="h-[1px] bg-gradient-to-r from-transparent via-white to-transparent opacity-90 mb-1" />
+                        <div className="space-y-0.5">
+                          {servicesDropdownItems.map((subItem) => {
+                            const isSubActive = pathname === subItem.href
+                            return (
+                              <Link
+                                key={subItem.name}
+                                href={subItem.href}
+                                onClick={() => setIsServicesDropdownOpen(false)}
+                                className={`group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 ${
+                                  isSubActive
+                                    ? "bg-neutral-900/[0.07] text-neutral-950 font-semibold"
+                                    : "text-neutral-600 hover:text-neutral-950 hover:bg-neutral-900/[0.04]"
+                                }`}
+                              >
+                                <span>{subItem.name}</span>
+                                <ArrowUpRight className="w-3 h-3 text-neutral-400 group-hover:text-neutral-800 opacity-0 group-hover:opacity-100 transition-all duration-150 -translate-x-1 group-hover:translate-x-0" />
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </motion.div>
+                    </div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Portfolio & Pricing */}
+              {mainNavItems.slice(1).map((item) => {
                 const isHovered = hoveredItem === item.name
                 const isActive = pathname === item.href
 
@@ -137,6 +341,7 @@ export default function Navigation() {
                     href={item.href}
                     onMouseEnter={() => {
                       setIsAboutDropdownOpen(false)
+                      setIsServicesDropdownOpen(false)
                       setHoveredItem(item.name)
                     }}
                     className={`relative px-3.5 py-1.5 text-[13px] tracking-[-0.01em] transition-colors duration-150 ${
@@ -145,7 +350,6 @@ export default function Navigation() {
                         : "text-neutral-600 hover:text-neutral-950 font-medium"
                     }`}
                   >
-                    {/* Vivid Crystal Glass Hover Square */}
                     {isHovered && (
                       <motion.div
                         layoutId="nav-crystal-square"
@@ -171,7 +375,6 @@ export default function Navigation() {
                       </motion.div>
                     )}
 
-                    {/* Active Indicator dot */}
                     {isActive && !isHovered && (
                       <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-red-600 rounded-full shadow-[0_0_6px_rgba(220,38,38,0.5)]" />
                     )}
@@ -380,8 +583,88 @@ export default function Navigation() {
             className="fixed inset-x-3 sm:inset-x-6 top-16 sm:top-18 z-40 max-w-6xl mx-auto bg-white/95 backdrop-blur-2xl rounded-3xl border border-neutral-200/90 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] lg:hidden max-h-[calc(100vh-5rem)] overflow-y-auto"
           >
             <div className="px-6 py-5 space-y-1">
-              {/* Main 4 items on Mobile */}
-              {mainNavItems.map((item) => {
+              {/* Home */}
+              {(() => {
+                const homeItem = mainNavItems[0]
+                const isActive = pathname === homeItem.href
+                return (
+                  <Link
+                    key={homeItem.name}
+                    href={homeItem.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`flex items-center justify-between py-2.5 px-3 rounded-xl text-[15px] transition-colors ${
+                      isActive
+                        ? "bg-neutral-900/[0.05] text-neutral-950 font-semibold"
+                        : "text-neutral-700 hover:text-neutral-950 hover:bg-black/[0.03]"
+                    }`}
+                  >
+                    <span>{homeItem.name}</span>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                    )}
+                  </Link>
+                )
+              })()}
+
+              {/* Services with Tap Accordion on Mobile */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
+                  aria-expanded={isMobileServicesOpen}
+                  className={`w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-[15px] transition-colors ${
+                    isServicesActive
+                      ? "bg-neutral-900/[0.05] text-neutral-950 font-semibold"
+                      : "text-neutral-700 hover:text-neutral-950 hover:bg-black/[0.03]"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    Services
+                    {isServicesActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                    )}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-neutral-500 transition-transform duration-200 ${
+                      isMobileServicesOpen ? "rotate-180 text-neutral-900" : ""
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {isMobileServicesOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="overflow-hidden pl-4 pr-1 py-1 space-y-1"
+                    >
+                      {servicesDropdownItems.map((subItem) => {
+                        const isSubActive = pathname === subItem.href
+                        return (
+                          <Link
+                            key={subItem.name}
+                            href={subItem.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className={`flex items-center justify-between py-2 px-3 rounded-lg text-[14px] transition-colors ${
+                              isSubActive
+                                ? "text-neutral-950 font-semibold bg-neutral-900/[0.04]"
+                                : "text-neutral-600 hover:text-neutral-900 hover:bg-black/[0.02]"
+                            }`}
+                          >
+                            <span>{subItem.name}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+                          </Link>
+                        )
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Portfolio & Pricing on Mobile */}
+              {mainNavItems.slice(1).map((item) => {
                 const isActive = pathname === item.href
                 return (
                   <Link
