@@ -198,9 +198,9 @@ export default function HomeClient() {
               {...lineReveal(2)}
               className="text-3xl md:text-5xl font-semibold mb-6 leading-tight text-neutral-900"
             >
-              Custom IT Solutions.{" "}
+              You Imagine.{" "}
               <span className="animate-gradient-text font-bold">
-                Real Impact.
+                We Engineer.
               </span>
             </motion.h2>
 
@@ -209,8 +209,8 @@ export default function HomeClient() {
               {...lineReveal(3)}
               className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed"
             >
-              Transforming businesses through innovative technology solutions, custom development, and strategic IT
-              consulting.
+              From custom software to strategic IT consulting, we turn your ideas into scalable digital products that
+              drive business growth.
             </motion.p>
 
             {/* CTA Buttons - Staggered Line 4 with Radial Spotlight Micro-interaction */}
