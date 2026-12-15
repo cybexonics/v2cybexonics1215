@@ -10,6 +10,9 @@ import Footer from "@/components/footer"
 import ServicesGrid from "@/components/services-grid"
 import TrustedBySection from "@/components/trusted-by-section"
 import PricingSection from "@/components/pricing-section"
+import MobileAppSection from "@/components/pricing/mobile-app-section"
+import PricingModal from "@/components/PricingModal"
+import type { PricingPackageLabel } from "@/content/pricing"
 import SchemaMarkup from "@/components/SchemaMarkup"
 import Hero3DBackground from "@/components/hero-3d-background"
 import WhyChooseBento from "@/components/why-choose-bento"
@@ -49,7 +52,7 @@ const faqSchema = {
       name: "How much does a website cost in Pune?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Website development in Pune starts from ₹25,000. Contact Cybexonics for a free custom quote tailored to your exact requirements.",
+        text: "Website development starts at ₹9,999 for our Essential package, ₹14,999 for Professional websites, and ₹21,999 for Advanced custom websites. Contact Cybexonics for a tailored quote.",
       },
     },
     {
@@ -95,7 +98,16 @@ const breadcrumbSchema = {
 export default function HomeClient() {
   const [spotlightPos, setSpotlightPos] = useState({ x: 0, y: 0 })
   const [isBtnHovered, setIsBtnHovered] = useState(false)
+  const [selectedAppPlan, setSelectedAppPlan] = useState<PricingPackageLabel>(
+    "Android Application (Starting at ₹75,000)"
+  )
+  const [isAppModalOpen, setIsAppModalOpen] = useState(false)
   const btnRef = useRef<HTMLAnchorElement>(null)
+
+  const handleSelectAppPackage = (packageLabel: PricingPackageLabel) => {
+    setSelectedAppPlan(packageLabel)
+    setIsAppModalOpen(true)
+  }
 
   const handleBtnMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!btnRef.current) return
@@ -306,6 +318,9 @@ export default function HomeClient() {
         <PricingSection />
       </section>
 
+      {/* Mobile App Development Section */}
+      <MobileAppSection onSelectPackage={handleSelectAppPackage} />
+
       {/* CTA Section */}
       <section className="py-20 px-4 bg-gradient-to-br from-red-500 to-red-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
@@ -369,6 +384,12 @@ export default function HomeClient() {
       </section>
 
       <Footer />
+
+      <PricingModal
+        isOpen={isAppModalOpen}
+        plan={selectedAppPlan}
+        onClose={() => setIsAppModalOpen(false)}
+      />
     </div>
   )
 }

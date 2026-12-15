@@ -2,16 +2,16 @@ import type { Metadata } from "next"
 import PricingClient from "@/components/pages/pricing-client"
 
 export const metadata: Metadata = {
-  title: "Web Development Pricing Plans | Cybexonics — Baramati, Pune",
+  title: "Pricing & Plans — Websites, Mobile Apps & Cybexonics 360°",
   description:
-    "Transparent web development pricing starting from £399. Basic, Professional & Enterprise plans with SEO, custom design & maintenance. Get started today.",
+    "Transparent INR pricing for Website Development starting at ₹9,999 (Essential, Professional, Advanced), Android & iOS Mobile Apps, and Cybexonics 360° digital business solutions.",
   alternates: {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Web Development Pricing Plans | Cybexonics — Baramati, Pune",
+    title: "Pricing & Plans — Websites, Mobile Apps & Cybexonics 360°",
     description:
-      "Transparent web development pricing starting from £399. Basic, Professional & Enterprise plans with SEO, custom design & maintenance. Get started today.",
+      "Transparent INR pricing for Website Development starting at ₹9,999 (Essential, Professional, Advanced), Android & iOS Mobile Apps, and Cybexonics 360° digital business solutions.",
     url: "/pricing",
     type: "website",
     images: [
@@ -19,15 +19,15 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Cybexonics",
+        alt: "Cybexonics Pricing and Plans",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Development Pricing Plans | Cybexonics — Baramati, Pune",
+    title: "Pricing & Plans — Websites, Mobile Apps & Cybexonics 360°",
     description:
-      "Transparent web development pricing starting from £399. Basic, Professional & Enterprise plans with SEO, custom design & maintenance. Get started today.",
+      "Transparent INR pricing for Website Development starting at ₹9,999 (Essential, Professional, Advanced), Android & iOS Mobile Apps, and Cybexonics 360° digital business solutions.",
     images: ["/og-image.jpg"],
   },
 }

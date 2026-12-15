@@ -124,7 +124,7 @@ export const appDevelopmentContent: LocalPageContent = {
     variant: "banner",
     heading: "App development pricing",
     description:
-      "Price depends on features such as login, payments, notifications, maps, admin panel and integrations. We quote within 24 hours after understanding your requirements.",
+      "Android applications start at ₹75,000, iOS applications start at ₹99,000, and combined Android + iOS solutions are custom-quoted based on features such as login, payments, maps, admin panel, and integrations.",
     ctaLabel: "Get App Quote on WhatsApp",
   },
   process: {
@@ -199,7 +199,7 @@ export const appDevelopmentContent: LocalPageContent = {
       question: "How much does app development cost in Baramati?",
       answerSegments: [
         {
-          text: "The price depends on features, number of screens, backend needs and whether you want iOS as well. We give an exact custom quote within 24 hours.",
+          text: "Android application development starts at ₹75,000, iOS application development starts at ₹99,000, and combined Android + iOS apps use custom pricing depending on screens, features, and backend integrations.",
         },
       ],
     },

@@ -132,44 +132,45 @@ export const websiteDevelopmentContent: LocalPageContent = {
     heading: "Website plans",
     plans: [
       {
-        name: "Basic",
-        bestFor: "Small businesses and individuals",
+        name: "Essential — ₹9,999",
+        bestFor:
+          "Local businesses, clinics, restaurants, consultants, coaching institutes, salons and small service providers",
         includes: [
-          "5-page responsive website",
-          "Portfolio website",
-          "Simple design",
-          "Basic SEO setup",
-          "25 days maintenance",
+          "5–7 website pages (React.js)",
+          "Standard modern, mobile & tablet responsive design",
+          "Complimentary hosting for 1 year",
+          "Contact form, WhatsApp & Google Maps integration",
+          "Basic SEO setup, SSL certificate & deployment",
         ],
       },
       {
-        name: "Professional",
-        badge: "Most Popular",
-        bestFor: "Growing businesses",
+        name: "Professional — Starting at ₹14,999",
+        badge: "Recommended",
+        bestFor:
+          "Growing startups, corporate companies, real estate, education, healthcare and established businesses",
         includes: [
-          "Up to 6 pages",
-          "Premium UI/UX design",
-          "Full on-page SEO setup",
-          "Google Analytics integration",
-          "45 days free support",
+          "10+ fully custom-designed pages (React.js / Next.js)",
+          "Premium UI/UX design & custom brand typography",
+          "Smooth animations & performance optimization",
+          "On-page SEO setup & Google Analytics integration",
+          "Lead generation forms, SSL & deployment",
         ],
       },
       {
-        name: "Enterprise",
-        bestFor: "Stores and larger sites",
+        name: "Advanced — Starting at ₹21,999",
+        bestFor:
+          "E-commerce stores, booking platforms, subscription businesses and complex custom websites",
         includes: [
-          "E-commerce website",
-          "15+ pages",
-          "Advanced SEO",
-          "Custom design",
-          "Free domain",
-          "Social media integration",
-          "60 days maintenance",
+          "Custom website architecture & interactive design",
+          "GSAP animations, scroll effects & dynamic pages",
+          "E-commerce, cart, checkout & payment gateway",
+          "Customer login, custom admin dashboard & APIs",
+          "Technical SEO & advanced performance optimization",
         ],
       },
     ],
-    note: "Final price depends on pages, features and design. Share your requirements and we reply with an exact quote within 24 hours.",
-    pricingLinkText: "View plans on our pricing page",
+    note: "Prices are in INR. Features for Professional and Advanced packages are scoped to your requirements; final pricing depends on complexity and integrations.",
+    pricingLinkText: "View full plans & Plan Finder on our pricing page",
     pricingLinkHref: "/pricing",
   },
   industries: {
@@ -256,7 +257,7 @@ export const websiteDevelopmentContent: LocalPageContent = {
       question: "How much does a website cost in Baramati?",
       answerSegments: [
         {
-          text: "The final price depends on the number of pages, design level and features such as e-commerce or booking. We send an exact custom quote within 24 hours of receiving your requirements.",
+          text: "Our Essential website package is ₹9,999 (5–7 pages with 1 year of complimentary hosting), Professional starts at ₹14,999 (10+ custom-designed pages), and Advanced starts at ₹21,999 for e-commerce, dashboards, or custom integrations. Final pricing depends on your exact scope.",
         },
       ],
     },
@@ -293,7 +294,7 @@ export const websiteDevelopmentContent: LocalPageContent = {
       question: "Do you help with domain and hosting?",
       answerSegments: [
         {
-          text: "Yes. We help you choose and set up the domain and hosting. The Enterprise plan includes a free domain.",
+          text: "Yes. We help you choose and configure your domain and hosting. Our Essential package includes complimentary hosting for 1 year, while domain registration and hosting renewals are billed separately.",
         },
       ],
     },
@@ -301,7 +302,7 @@ export const websiteDevelopmentContent: LocalPageContent = {
       question: "What happens after the website is live?",
       answerSegments: [
         {
-          text: "Each plan includes a maintenance and support period (25, 45 or 60 days). After that you can continue with a support plan or manage it yourself.",
+          text: "After deployment, you can upgrade your site with new pages or features anytime, or opt into ongoing technical support and maintenance as your business grows.",
         },
       ],
     },

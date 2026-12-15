@@ -15,7 +15,7 @@
 - [Home](https://www.cybexonics.com): Main overview of Cybexonics IT consulting, web development, apps, SaaS, UI/UX, SEO, and AI services.
 - [Services](https://www.cybexonics.com/services): Full list of website, mobile app, SaaS, UI/UX, SEO, and AI development capabilities.
 - [Portfolio](https://www.cybexonics.com/portfolio): Selected client work including Worldbox Shipping, Lifelongwellness, Darshan Uniforms, Suzumi Wellness, and Cybexonics Spa OS.
-- [Pricing](https://www.cybexonics.com/pricing): Basic, Professional, and Enterprise website plans with custom quotes within 24 hours.
+- [Pricing](https://www.cybexonics.com/pricing): Transparent INR pricing for Website Development (Essential ₹9,999, Professional starting at ₹14,999, Advanced starting at ₹21,999), Mobile Apps (Android starting at ₹75,000, iOS starting at ₹99,000, Android + iOS custom), and Cybexonics 360° business technology consulting.
 - [India Services Hub](https://www.cybexonics.com/india): Custom IT solutions, GST-compliant billing, and quote requests for Indian businesses.
 - [UK Services Hub](https://www.cybexonics.com/uk): Web, mobile, and SaaS delivery tailored for UK businesses.
 - [Blog](https://www.cybexonics.com/blog): Engineering guides, SEO insights, and client case studies.

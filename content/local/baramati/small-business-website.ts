@@ -70,8 +70,7 @@ export const smallBusinessWebsiteContent: LocalPageContent = {
         "Contact form that sends enquiries to you",
         "Basic SEO setup so Google can find you",
         "Social media links",
-        "Domain and hosting guidance",
-        "7 days typical delivery, 25 days of maintenance included",
+        "Domain guidance, complimentary hosting for 1 year and SSL certificate",
       ],
     },
     {
@@ -121,19 +120,20 @@ export const smallBusinessWebsiteContent: LocalPageContent = {
     variant: "highlight-basic",
     heading: "Simple pricing",
     plan: {
-      name: "Basic",
-      bestFor: "Small businesses getting online quickly",
+      name: "Essential — ₹9,999",
+      bestFor:
+        "Local businesses, clinics, restaurants, consultants, coaching institutes, salons and small service providers",
       includes: [
-        "5-page responsive website",
-        "Portfolio website",
-        "Simple design",
-        "Basic SEO setup",
-        "25 days maintenance",
+        "5–7 website pages built with React.js",
+        "Standard modern, mobile & tablet responsive design",
+        "Complimentary hosting for 1 year",
+        "Contact form, WhatsApp & Google Maps integration",
+        "Basic SEO setup, SSL certificate & deployment",
       ],
     },
     noteSegments: [
       {
-        text: "Need more pages, a premium design or an online store? See the Professional and Enterprise plans on our ",
+        text: "Need 10+ custom-designed pages, an online store or custom integrations? See our Professional (starting at ₹14,999) and Advanced (starting at ₹21,999) packages on the ",
       },
       { text: "pricing page", href: "/pricing" },
       { text: "." },
@@ -193,7 +193,7 @@ export const smallBusinessWebsiteContent: LocalPageContent = {
       question: "How much does a small business website cost in Baramati?",
       answerSegments: [
         {
-          text: "Our Basic plan covers a 5-page responsive website with basic SEO and 25 days of maintenance. If you need more pages or an online store, we send a custom quote within 24 hours based on your needs.",
+          text: "Our Essential package is ₹9,999 for a 5–7 page responsive React.js website with WhatsApp integration, Google Maps, basic SEO, SSL, and 1 year of complimentary hosting. For custom designs or e-commerce, Professional starts at ₹14,999 and Advanced starts at ₹21,999.",
         },
       ],
     },
@@ -231,7 +231,7 @@ export const smallBusinessWebsiteContent: LocalPageContent = {
       question: "Do I have to pay every month?",
       answerSegments: [
         {
-          text: "No monthly fee for the website itself. Domain and hosting renew yearly, and we tell you the cost upfront. Maintenance is included for 25 days, then optional.",
+          text: "No monthly fee for the website itself. Domain registration and yearly hosting renewals are billed separately, and Essential includes complimentary hosting for the first year. Ongoing technical support is optional.",
         },
       ],
     },
