@@ -23,7 +23,7 @@ const localBusinessSchema = {
   "@type": "LocalBusiness",
   name: "Cybexonics IT Consultants Pvt. Ltd.",
   telephone: "+919604902393",
-  email: "info@cybexonics.com",
+  email: "cybexonicsitconsultants@gmail.com",
   url: "https://www.cybexonics.com",
   address: {
     "@type": "PostalAddress",

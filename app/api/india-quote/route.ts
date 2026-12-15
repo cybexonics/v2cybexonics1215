@@ -132,21 +132,24 @@ export async function POST(request: Request) {
       </html>
     `
 
-    await Promise.all([
-      resend.emails.send({
-        from: "CybeXonics India <onboarding@resend.dev>",
-        to: ["cybexonicsitconsultants@gmail.com"],
-        replyTo: email,
-        subject: `New India Quote Request: ${service}`,
-        html: notificationHtml,
-      }),
-      resend.emails.send({
-        from: "CybeXonics India <onboarding@resend.dev>",
-        to: [email],
-        subject: "Cybexonics India — We've received your request 🇮🇳",
-        html: confirmationHtml,
-      }),
-    ])
+    const notification = await resend.emails.send({
+      from: "CybeXonics India <onboarding@resend.dev>",
+      to: ["cybexonicsitconsultants@gmail.com"],
+      replyTo: email,
+      subject: `New India Quote Request: ${service}`,
+      html: notificationHtml,
+    })
+
+    if (notification.error) {
+      throw new Error(notification.error.message)
+    }
+
+    await resend.emails.send({
+      from: "CybeXonics India <onboarding@resend.dev>",
+      to: [email],
+      subject: "Cybexonics India — We've received your request 🇮🇳",
+      html: confirmationHtml,
+    })
 
     return NextResponse.json({ message: "Request submitted successfully." }, { status: 200 })
   } catch (error: unknown) {

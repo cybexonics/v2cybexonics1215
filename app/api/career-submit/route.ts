@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       message,
     } = formData
 
-    await resend.emails.send({
+    const notification = await resend.emails.send({
       from: "CYBEXONICS Careers <onboarding@resend.dev>", 
       // ⚠️ replace with your verified domain/email later
       to: ["cybexonicsitconsultants@gmail.com"],
@@ -55,6 +55,10 @@ export async function POST(request: Request) {
         <p>This application was submitted via the Cybexonics website.</p>
       `,
     })
+
+    if (notification.error) {
+      throw new Error(notification.error.message)
+    }
 
     return NextResponse.json(
       { message: "Application submitted successfully!" },

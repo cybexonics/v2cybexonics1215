@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     // Send email to company
-    await resend.emails.send({
+    const notification = await resend.emails.send({
       from: "CYBEXONICS UK <onboarding@resend.dev>",
       to: ["cybexonicsitconsultants@gmail.com"],
       replyTo: businessEmail,
@@ -99,6 +99,10 @@ export async function POST(request: Request) {
         </div>
       `,
     })
+
+    if (notification.error) {
+      throw new Error(notification.error.message)
+    }
 
     // Optional: Send confirmation email to the user
     await resend.emails.send({
