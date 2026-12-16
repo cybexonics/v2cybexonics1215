@@ -34,6 +34,7 @@ export default function ServicesGrid({ showCaseStudy = false }: { showCaseStudy?
     {
       icon: Smartphone,
       title: "Mobile Apps",
+      href: "/app-development",
       description: "Native and cross-platform mobile applications for iOS and Android",
       color: "from-green-500 to-green-600",
       features: ["Cross-platform", "Native Performance", "Push Notifications", "Offline Support"],
@@ -148,7 +149,11 @@ export default function ServicesGrid({ showCaseStudy = false }: { showCaseStudy?
 
                 {/* Card Title */}
                 <h3 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F] dark:text-white mt-6 mb-3">
-                  {service.title}
+                  {service.href ? (
+                    <Link href={service.href} className="after:absolute after:inset-0 after:rounded-[28px] focus-visible:after:ring-2 focus-visible:after:ring-red-600">
+                      {service.title}
+                    </Link>
+                  ) : service.title}
                 </h3>
 
                 {/* Card Description */}

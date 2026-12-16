@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { spaProject } from "@/content/spa-project"
 import SpaProjectCard from "@/components/spa-project-card"
+import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
@@ -345,6 +346,12 @@ export default function PortfolioClient() {
                         <p className="text-gray-600 text-sm mb-4 leading-relaxed line-clamp-3">
                           {project.description}
                         </p>
+
+                        {project.category === "Mobile Development" && (
+                          <Link className="mb-4 text-sm font-semibold text-red-700 hover:underline" href="/app-development">
+                            Explore mobile app development
+                          </Link>
+                        )}
 
                         {/* Dedicated Phone Contact Callout for client cards */}
                         {project.phone && (

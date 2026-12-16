@@ -267,6 +267,11 @@ export const appDevelopmentContent: LocalPageContent = {
   ],
   relatedLinks: [
     {
+      label: "Mobile app development for businesses and startups",
+      href: "/app-development",
+      description: "Compare platforms and plan an app for users across India or overseas.",
+    },
+    {
       label: "website development company in Baramati",
       href: "/website-development-company-baramati",
       description:

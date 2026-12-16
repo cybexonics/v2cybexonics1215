@@ -48,7 +48,7 @@ export function trackEvent(name: AnalyticsEvent, reviewId?: `review-${number}`) 
 }
 
 // Never send query strings, fragments, dynamic slugs, document titles or form fields.
-const pages = new Set([spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
+const pages = new Set(["/app-development", spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
   "/pricing", "/services", "/portfolio", "/privacy-policy", "/app-development-company-baramati",
   "/seo-services-baramati", "/website-development-company-baramati", "/website-for-small-business-baramati"])
 
@@ -101,9 +101,31 @@ export function trackWhatsAppClick(page: string, position: WhatsAppPosition) {
   window.va?.("event", { name: "whatsapp_cta_click", page, position })
 }
 
+export function trackAppInteraction(
+  event: "app_quote_click" | "app_whatsapp_click" | "app_case_study_click" | "app_demo_click" | "app_form_start",
+  placement: "hero" | "comparison" | "project" | "pricing" | "enquiry",
+) {
+  if (initialized && consent() === "yes") {
+    window.gtag?.("event", event, { ...context, placement, service_category: "mobile_app_development" })
+  }
+}
+
 export function trackLink(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a")
   if (!(link instanceof HTMLAnchorElement)) return
+  const app = link.dataset.appPlacement
+  if (app === "hero" || app === "comparison" || app === "pricing") {
+    trackAppInteraction("app_quote_click", app)
+    return
+  }
+  if (app === "project") {
+    trackAppInteraction(link.pathname === spaProject.href ? "app_case_study_click" : "app_demo_click", app)
+    return
+  }
+  if (app === "enquiry") {
+    trackAppInteraction("app_whatsapp_click", app)
+    return
+  }
   const placement = link.dataset.spaPlacement
   if (placement === "hero" || placement === "demo" || placement === "closing") {
     const event = link.href === spaProject.demo ? "spa_demo_click"

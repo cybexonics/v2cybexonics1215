@@ -21,7 +21,7 @@ export default function Footer() {
 
   const services = [
     { name: "Website Development", href: "/services" },
-    { name: "Mobile Apps", href: "/services" },
+    { name: "Mobile Apps", href: "/app-development" },
     { name: "SaaS Solutions", href: "/services" },
     { name: "UI/UX Design", href: "/services" },
   ]

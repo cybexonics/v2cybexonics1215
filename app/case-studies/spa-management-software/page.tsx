@@ -100,7 +100,7 @@ export default function SpaCaseStudy() {
             </section>
             <section>
               <h2 className={heading}>How we built it</h2>
-              <p className={copy}>Our <Link className="text-red-700 underline" href="/app-development-company-baramati">Android app development</Link> team used Kotlin and Jetpack Compose for check-in. We built the browser dashboard in React. Cloud Firestore synchronises visits across both screens, and jsPDF generates reports on the web.</p>
+              <p className={copy}>Our <Link className="text-red-700 underline" href="/app-development">Android app development</Link> team used Kotlin and Jetpack Compose for check-in. We built the browser dashboard in React. Cloud Firestore synchronises visits across both screens, and jsPDF generates reports on the web.</p>
               <Link href="/services#custom-software" className="mt-4 inline-block font-semibold text-red-700 underline">Explore our custom software services</Link>
             </section>
             <section>
