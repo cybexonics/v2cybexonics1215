@@ -1,3 +1,4 @@
+import Analytics from "@/components/analytics"
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <body className={inter.className} suppressHydrationWarning>
+        <Analytics />
         <SchemaMarkup schema={[organizationSchema, websiteSchema]} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           {children}

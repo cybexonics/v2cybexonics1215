@@ -1,5 +1,7 @@
 "use client"
 
+import { trackEvent } from "@/lib/analytics"
+
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
@@ -188,6 +190,7 @@ export default function PricingModal({
         throw new Error(result?.error || "Unable to submit your enquiry. Please try again.")
       }
 
+      if (result?.success === true) trackEvent("generate_lead")
       setSubmitState("success")
     } catch (error: unknown) {
       const message =

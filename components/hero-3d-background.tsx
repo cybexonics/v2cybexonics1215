@@ -23,7 +23,20 @@ export default function Hero3DBackground() {
     camera.position.z = 24
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    const surface = document.createElement("canvas")
+    const fallback = () => {
+      surface.hidden = true
+      container.style.background = "radial-gradient(circle, #dc262655, transparent 68%), repeating-radial-gradient(circle, #991b1b 0 1px, transparent 2px 24px)"
+      container.style.borderRadius = "50%"
+    }
+    let renderer: THREE.WebGLRenderer
+    try {
+      const context = surface.getContext("webgl2", { alpha: true, antialias: true })
+      if (!context || context.isContextLost()) return fallback()
+      renderer = new THREE.WebGLRenderer({ canvas: surface, context, alpha: true, antialias: true })
+    } catch {
+      return fallback()
+    }
     renderer.setSize(container.clientWidth, container.clientHeight)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     container.appendChild(renderer.domElement)
@@ -188,10 +201,16 @@ export default function Hero3DBackground() {
       renderer.render(scene, camera)
     }
 
+    const onLoss = () => {
+      cancelAnimationFrame(animationFrameId)
+      fallback()
+    }
+    surface.addEventListener("webglcontextlost", onLoss)
     animate()
 
     // Cleanup
     return () => {
+      surface.removeEventListener("webglcontextlost", onLoss)
       cancelAnimationFrame(animationFrameId)
       window.removeEventListener("mousemove", handleMouseMove)
       window.removeEventListener("resize", handleResize)

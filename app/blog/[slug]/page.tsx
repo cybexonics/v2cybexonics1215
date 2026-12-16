@@ -1,7 +1,7 @@
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import { getPostBySlug, getAllPosts, getRelatedPosts } from "@/lib/blog"
-import { MDXRemote } from "next-mdx-remote/rsc"
+import { compileMDX } from "next-mdx-remote/rsc"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
@@ -59,9 +59,60 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }))
 }
 
-export default function BlogPostPage({ params }: Props) {
+export default async function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(params.slug)
   if (!post) notFound()
+
+  const { content } = await compileMDX({
+    source: post.content,
+    components: {
+      h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+        <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4" {...props} />
+      ),
+      DemoEmbed,
+      ComparisonTable,
+      SpaComparisonTable,
+      table: ({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
+        <div className="my-8 rounded-2xl border border-[#D4AF37]/30 shadow-md bg-white overflow-hidden not-prose">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[640px] text-sm" {...props}>
+              {children}
+            </table>
+          </div>
+        </div>
+      ),
+      thead: ({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+        <thead className="bg-[#0B132B] text-white" {...props}>
+          {children}
+        </thead>
+      ),
+      tbody: ({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+        <tbody className="divide-y divide-gray-100" {...props}>
+          {children}
+        </tbody>
+      ),
+      tr: ({ children, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
+        <tr className="even:bg-slate-50/70 odd:bg-white hover:bg-amber-50/30 transition-colors" {...props}>
+          {children}
+        </tr>
+      ),
+      th: ({ children, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
+        <th className="px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-200 border-b border-gray-700" {...props}>
+          {children}
+        </th>
+      ),
+      td: ({ children, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) => (
+        <td className="px-4 py-3.5 text-slate-600" {...props}>
+          {children}
+        </td>
+      ),
+    },
+    options: {
+      mdxOptions: {
+        remarkPlugins: [remarkGfm],
+      },
+    },
+  })
 
   const relatedPosts = getRelatedPosts(post.slug, post.tags)
 
@@ -225,56 +276,7 @@ export default function BlogPostPage({ params }: Props) {
             prose-code:bg-gray-100 prose-code:px-1 prose-code:rounded
             prose-blockquote:border-l-4 prose-blockquote:border-red-500 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-gray-500
           ">
-            <MDXRemote
-              source={post.content}
-              components={{
-                h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-                  <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4" {...props} />
-                ),
-                DemoEmbed,
-                ComparisonTable,
-                SpaComparisonTable,
-                table: ({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-                  <div className="my-8 rounded-2xl border border-[#D4AF37]/30 shadow-md bg-white overflow-hidden not-prose">
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse min-w-[640px] text-sm" {...props}>
-                        {children}
-                      </table>
-                    </div>
-                  </div>
-                ),
-                thead: ({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
-                  <thead className="bg-[#0B132B] text-white" {...props}>
-                    {children}
-                  </thead>
-                ),
-                tbody: ({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
-                  <tbody className="divide-y divide-gray-100" {...props}>
-                    {children}
-                  </tbody>
-                ),
-                tr: ({ children, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
-                  <tr className="even:bg-slate-50/70 odd:bg-white hover:bg-amber-50/30 transition-colors" {...props}>
-                    {children}
-                  </tr>
-                ),
-                th: ({ children, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-                  <th className="px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-200 border-b border-gray-700" {...props}>
-                    {children}
-                  </th>
-                ),
-                td: ({ children, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) => (
-                  <td className="px-4 py-3.5 text-slate-600" {...props}>
-                    {children}
-                  </td>
-                ),
-              }}
-              options={{
-                mdxOptions: {
-                  remarkPlugins: [remarkGfm],
-                },
-              }}
-            />
+            {content}
           </div>
 
           {/* Dedicated Rich Quick Share Bar at bottom of article */}

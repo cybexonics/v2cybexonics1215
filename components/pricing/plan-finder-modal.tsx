@@ -1,5 +1,7 @@
 "use client"
 
+import { trackEvent } from "@/lib/analytics"
+
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
@@ -65,11 +67,13 @@ export default function PlanFinderSection({
   }, [isOpen])
 
   const handleRestart = () => {
+    trackEvent("calculator_started")
     setAnswers(INITIAL_ANSWERS)
     setStep(1)
   }
 
   const handleOpen = () => {
+    if (step === 1) trackEvent("calculator_started")
     setIsOpen(true)
   }
 
@@ -142,7 +146,7 @@ export default function PlanFinderSection({
             animate={{ opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-            onClick={(e) => {
+            onClick={(e: React.MouseEvent<HTMLDivElement>) => {
               if (e.target === e.currentTarget) setIsOpen(false)
             }}
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
@@ -499,7 +503,10 @@ export default function PlanFinderSection({
                   <button
                     type="button"
                     disabled={!canProceed}
-                    onClick={() => setStep((s) => s + 1)}
+                    onClick={() => {
+                      if (step === 4) trackEvent("calculator_completed")
+                      setStep((s) => s + 1)
+                    }}
                     className="inline-flex items-center gap-2 rounded-full bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white px-6 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 whitespace-nowrap"
                   >
                     <span>{step === 4 ? "View Recommendation" : "Next"}</span>

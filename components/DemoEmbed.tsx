@@ -1,5 +1,7 @@
 'use client'
 
+import { trackEvent } from "@/lib/analytics"
+
 import React, { useState, useEffect } from 'react'
 import { ExternalLink, RefreshCw, Monitor, Sparkles, AlertCircle } from 'lucide-react'
 
@@ -31,6 +33,7 @@ export default function DemoEmbed({
   }, [activeTab, isLoading, key])
 
   const handleReload = () => {
+    trackEvent("demo_started")
     setIsLoading(true)
     setHasError(false)
     setKey((prev) => prev + 1)
@@ -153,6 +156,7 @@ export default function DemoEmbed({
             ) : (
               <iframe
                 key={key}
+                onFocus={() => trackEvent("demo_started")}
                 src={demoUrl}
                 title="Cybexonics Spa OS Interactive Live Demo"
                 className="w-full h-[680px] border-0"

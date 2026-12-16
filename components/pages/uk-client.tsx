@@ -1,5 +1,7 @@
 "use client"
 
+import { trackEvent } from "@/lib/analytics"
+
 import type React from "react"
 import { useState } from "react"
 import { motion } from "framer-motion"
@@ -58,6 +60,7 @@ export default function UKClient() {
       })
 
       if (response.ok) {
+        trackEvent("generate_lead")
         setSubmitStatus("success")
         setFormData({
           fullName: "",
@@ -113,7 +116,7 @@ export default function UKClient() {
               Websites, SaaS & Mobile Apps built for UK startups and SMEs. GDPR Compliant. UK Timezone Support.
             </p>
             <Button
-              onClick={() => document.getElementById("quote-form")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => { trackEvent("get_quote_clicked"); document.getElementById("quote-form")?.scrollIntoView({ behavior: "smooth" }) }}
               className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-lg inline-flex items-center gap-2"
             >
               Get a Quote Now

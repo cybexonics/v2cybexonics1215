@@ -1,5 +1,7 @@
 "use client"
 
+import { trackEvent } from "@/lib/analytics"
+
 import type React from "react"
 import { Suspense, useCallback, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
@@ -84,6 +86,7 @@ export default function ContactClient() {
       const result = await res.json()
 
       if (res.ok && result.success) {
+        trackEvent("generate_lead")
         setSubmitStatus("success")
         setFormData({
           name: "",

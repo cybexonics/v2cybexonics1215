@@ -1,13 +1,10 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
-import { Deno } from "https://deno.land/std@0.168.0/node/global.ts"
-
-const RESEND_API_KEY = Deno.env.get("re_HsWWPU93_3vJt7swQyXuiu3KDcqbFEPEL")
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY")
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 }
-serve(async (req) => {
+Deno.serve(async (req: Request) => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders })
@@ -80,7 +77,7 @@ serve(async (req) => {
       })
     }
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : "Notification failed" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     })

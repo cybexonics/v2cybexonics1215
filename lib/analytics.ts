@@ -1,38 +1,107 @@
 export type WhatsAppPosition = "hero" | "mid" | "sticky" | "final"
 
+type AnalyticsEvent =
+  | "page_view" | "app_service_view" | "portfolio_view"
+  | "whatsapp_clicked" | "phone_clicked" | "email_clicked" | "get_quote_clicked"
+  | "generate_lead" | "demo_started"
+  | "calculator_started" | "calculator_completed" | "meeting_booked"
+
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>
+    dataLayer?: unknown[]
     gtag?: (...args: unknown[]) => void
     plausible?: (eventName: string, options?: { props?: Record<string, string> }) => void
     va?: (event: string, data?: Record<string, string>) => void
   }
 }
 
-export function trackWhatsAppClick(page: string, position: WhatsAppPosition) {
-  if (typeof window === "undefined") return
+const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+const preference = "cybexonics.analytics"
+const disableKey = `ga-disable-${id}` as const
+let initialized = false
+let lastPath = ""
+let context = {}
 
-  const payload = {
-    page,
-    position,
+export function available() {
+  return process.env.NODE_ENV === "production" && /^G-[A-Z0-9]{10}$/.test(id || "") &&
+    typeof window !== "undefined" && ["www.cybexonics.com", "cybexonics.com"].includes(location.hostname)
+}
+
+export function consent() {
+  if (!available() || navigator.doNotTrack === "1" ||
+      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return "blocked"
+  try { return localStorage.getItem(preference) } catch { return "blocked" }
+}
+
+export function chooseAnalytics(allow: boolean) {
+  try { localStorage.setItem(preference, allow ? "yes" : "no") } catch { return }
+  window.dispatchEvent(new Event("analytics-choice"))
+}
+
+export function trackEvent(name: AnalyticsEvent) {
+  if (initialized && consent() === "yes") window.gtag?.("event", name, context)
+}
+
+// Never send query strings, fragments, dynamic slugs, document titles or form fields.
+const pages = new Set(["/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
+  "/pricing", "/services", "/portfolio", "/privacy-policy", "/app-development-company-baramati",
+  "/seo-services-baramati", "/website-development-company-baramati", "/website-for-small-business-baramati"])
+
+export function syncAnalytics(path: string) {
+  if (!available()) return
+  const enabled = consent() === "yes"
+  Reflect.set(window, disableKey, !enabled)
+  if (!enabled) {
+    if (initialized && lastPath) window.gtag?.("consent", "update", { analytics_storage: "denied" })
+    lastPath = ""
+    return
   }
-
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "whatsapp_cta_click", payload)
-  }
-
-  if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push({
-      event: "whatsapp_cta_click",
-      ...payload,
+  if (lastPath === path) return
+  const page = pages.has(path) ? path : path.startsWith("/blog/") ? "/blog/article" : "/other"
+  context = { page_location: location.origin + page, page_title: page, page_referrer: "" }
+  if (!initialized) {
+    // Leave any independently installed Google tag alone.
+    if (window.gtag || document.querySelector('script[src*="googletagmanager.com"]')) return
+    window.dataLayer ||= []
+    window.gtag = function () { window.dataLayer!.push(arguments) }
+    window.gtag("consent", "default", {
+      analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
     })
+    window.gtag("js", new Date())
+    window.gtag("config", id, {
+      ...context, send_page_view: false, allow_google_signals: false,
+      allow_ad_personalization_signals: false, allow_enhanced_conversions: false,
+    })
+    const script = document.createElement("script")
+    script.async = true
+    script.referrerPolicy = "no-referrer"
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+    document.head.appendChild(script)
+    initialized = true
+  } else if (!lastPath) {
+    window.gtag?.("consent", "update", { analytics_storage: "granted" })
   }
+  lastPath = path
+  trackEvent("page_view")
+  if (page === "/portfolio") trackEvent("portfolio_view")
+  if (page === "/app-development-company-baramati") trackEvent("app_service_view")
+}
 
-  if (typeof window.plausible === "function") {
-    window.plausible("whatsapp_cta_click", { props: payload })
-  }
+export function trackWhatsAppClick(page: string, position: WhatsAppPosition) {
+  // Google clicks are handled once by delegation, including links outside these components.
+  if (consent() !== "yes") return
+  window.plausible?.("whatsapp_cta_click", { props: { page, position } })
+  window.va?.("event", { name: "whatsapp_cta_click", page, position })
+}
 
-  if (typeof window.va === "function") {
-    window.va("event", { name: "whatsapp_cta_click", ...payload })
-  }
+export function trackLink(event: MouseEvent) {
+  const link = event.target instanceof Element && event.target.closest("a")
+  if (!(link instanceof HTMLAnchorElement)) return
+  if (link.protocol === "tel:") trackEvent("phone_clicked")
+  if (link.protocol === "mailto:") trackEvent("email_clicked")
+  if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(link.hostname) ||
+      link.protocol === "whatsapp:") trackEvent("whatsapp_clicked")
+  if (link.hostname === "cybexonics-spa-os-demo.vercel.app") trackEvent("demo_started")
+  if (link.hash === "#quote" || link.hasAttribute("data-quote") ||
+      (link.pathname === "/contact" && new URLSearchParams(link.search).has("package"))) trackEvent("get_quote_clicked")
 }

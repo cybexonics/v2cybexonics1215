@@ -545,7 +545,7 @@ export default function Navigation() {
 
               {/* Get a Quote Button */}
               <a
-                href="https://wa.me/919604902393?text=Hi%20Cybexonics%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20website%2FIT%20project."
+                data-quote="" href="https://wa.me/919604902393?text=Hi%20Cybexonics%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20website%2FIT%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative inline-flex items-center gap-1.5 px-4 py-1.5 text-[12px] font-medium tracking-tight text-white bg-neutral-900 hover:bg-neutral-800 rounded-full transition-all duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.15)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95"
@@ -776,7 +776,7 @@ export default function Navigation() {
               {/* Mobile CTA */}
               <div className="pt-1">
                 <a
-                  href="https://wa.me/919604902393?text=Hi%20Cybexonics%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20website%2FIT%20project."
+                  data-quote="" href="https://wa.me/919604902393?text=Hi%20Cybexonics%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20website%2FIT%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-2.5 px-4 text-[13px] font-medium text-white bg-neutral-900 hover:bg-neutral-800 rounded-full transition-all duration-200 shadow-sm"

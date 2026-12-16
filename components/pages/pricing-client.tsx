@@ -1,5 +1,7 @@
 "use client"
 
+import { trackEvent } from "@/lib/analytics"
+
 import { useState } from "react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
@@ -40,6 +42,7 @@ export default function PricingClient() {
     packageLabel: PricingPackageLabel,
     brief = ""
   ) => {
+    trackEvent("get_quote_clicked")
     setSelectedPlan(packageLabel)
     setInitialBrief(brief)
     setIsModalOpen(true)

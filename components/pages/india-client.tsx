@@ -1,5 +1,7 @@
 "use client"
 
+import { trackEvent } from "@/lib/analytics"
+
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -159,6 +161,7 @@ export default function IndiaClient() {
     if (service) {
       setSelectedService(service)
     }
+    trackEvent("get_quote_clicked")
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
@@ -178,6 +181,7 @@ export default function IndiaClient() {
         throw new Error(data?.error || "Unable to submit your request. Please try again.")
       }
 
+      trackEvent("generate_lead")
       setIsSuccessful(true)
       setSubmissionState("success")
     } catch (error: unknown) {
