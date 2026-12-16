@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#171c42"/>
+      <stop offset="1" stop-color="#3949a6"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#a5b4fc" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="440" fill="url(#bg)"/>
+  <rect width="800" height="440" fill="url(#dots)"/>
+  <g fill="none" stroke="#a5b4fc">
+    <circle cx="400" cy="220" r="211" opacity=".14"/>
+    <circle cx="400" cy="220" r="165" opacity=".26"/>
+    <rect x="279" y="99" width="242" height="242" rx="68" fill="#a5b4fc" fill-opacity=".11" stroke-opacity=".5"/>
+  </g>
+  <svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined" x="316" y="136"><path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path></svg>
+</svg>

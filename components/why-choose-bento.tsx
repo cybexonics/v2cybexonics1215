@@ -49,7 +49,8 @@ function CountUpStat({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-20px" })
-  const [current, setCurrent] = useState(shouldReduceMotion ? target : 0)
+  // Match the server on first render. The effect skips animation for reduced motion.
+  const [current, setCurrent] = useState(0)
 
   useEffect(() => {
     if (shouldReduceMotion) {
