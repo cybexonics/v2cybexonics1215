@@ -67,6 +67,8 @@ export function syncAnalytics(path: string) {
     window.gtag("consent", "default", {
       analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
     })
+    // Suppress automatic views during tag startup, before destination config runs.
+    window.gtag("set", { send_page_view: false })
     window.gtag("js", new Date())
     window.gtag("config", id, {
       ...context, send_page_view: false, allow_google_signals: false,
