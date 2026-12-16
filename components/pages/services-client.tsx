@@ -59,7 +59,7 @@ export default function ServicesClient() {
       </section>
 
       {/* Services Grid */}
-      <ServicesGrid />
+      <ServicesGrid showCaseStudy />
 
       <Footer />
     </div>

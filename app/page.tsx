@@ -1,19 +1,21 @@
 import type { Metadata } from "next"
 import HomeClient from "@/components/pages/home-client"
 
+const title = "Cybexonics | Web, App Development & IT Consulting"
+const description =
+  "Cybexonics IT Consultants provides website development, mobile app development, custom software, SEO and AI automation services for businesses worldwide."
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Cybexonics — IT Consultants Baramati, Pune",
+    absolute: title,
   },
-  description:
-    "Custom websites, mobile apps & SaaS platforms for Indian & UK businesses. Trusted IT consultants in Baramati, Pune.",
+  description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Cybexonics — IT Consultants Baramati, Pune",
-    description:
-      "Custom websites, mobile apps & SaaS platforms for Indian & UK businesses. Trusted IT consultants in Baramati, Pune.",
+    title,
+    description,
     url: "/",
     type: "website",
     images: [
@@ -27,9 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cybexonics — IT Consultants Baramati, Pune",
-    description:
-      "Custom websites, mobile apps & SaaS platforms for Indian & UK businesses. Trusted IT consultants in Baramati, Pune.",
+    title,
+    description,
     images: ["/og-image.jpg"],
   },
 }

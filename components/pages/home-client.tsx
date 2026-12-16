@@ -16,6 +16,8 @@ import type { PricingPackageLabel } from "@/content/pricing"
 import SchemaMarkup from "@/components/SchemaMarkup"
 import Hero3DBackground from "@/components/hero-3d-background"
 import WhyChooseBento from "@/components/why-choose-bento"
+import SpaProjectCard from "@/components/spa-project-card"
+import ClientTestimonials from "@/components/client-testimonials"
 import StatCounter from "@/components/stat-counter"
 
 const localBusinessSchema = {
@@ -221,8 +223,7 @@ export default function HomeClient() {
               {...lineReveal(3)}
               className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed"
             >
-              From custom software to strategic IT consulting, we turn your ideas into scalable digital products that
-              drive business growth.
+              From websites and mobile applications to custom software, AI automation and digital growth, we engineer technology solutions for businesses in India and worldwide.
             </motion.p>
 
             {/* CTA Buttons - Staggered Line 4 with Radial Spotlight Micro-interaction */}
@@ -256,17 +257,13 @@ export default function HomeClient() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-lg bg-transparent group"
-                onClick={() =>
-                  window.open(
-                    "https://docs.google.com/forms/d/e/1FAIpQLSdM-f8Y0U6v4o_QlRAKmDYnrKIiMweOG28KwgbOhxdSwppX6Q/viewform?usp=header",
-                    "_blank",
-                    "noopener,noreferrer",
-                  )
-                }
+                asChild
+                className="w-[262px] border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-lg bg-transparent group"
               >
-                Join Our Internship
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
+                <Link href="/portfolio">
+                  Explore Our Work
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
+                </Link>
               </Button>
             </motion.div>
           </div>
@@ -320,6 +317,12 @@ export default function HomeClient() {
 
       {/* Mobile App Development Section */}
       <MobileAppSection onSelectPackage={handleSelectAppPackage} />
+
+      <section aria-label="Featured project" className="bg-white px-4 pt-16">
+        <SpaProjectCard horizontal />
+      </section>
+
+      <ClientTestimonials />
 
       {/* CTA Section */}
       <section className="py-20 px-4 bg-gradient-to-br from-red-500 to-red-600 text-white">

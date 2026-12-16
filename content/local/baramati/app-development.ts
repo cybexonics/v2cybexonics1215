@@ -1,3 +1,4 @@
+import { spaProject } from "@/content/spa-project"
 import type { LocalPageContent } from "./types"
 
 export const appDevelopmentContent: LocalPageContent = {
@@ -162,12 +163,11 @@ export const appDevelopmentContent: LocalPageContent = {
         result: "Mobile app launch delivered smoothly and on schedule.",
       },
       {
-        client: "Spa OS",
-        whatWeBuilt:
-          "A live spa booking and management product used by real businesses.",
-        href: "https://cybexonics-spa-os-demo.vercel.app/",
-        linkLabel: "Try the demo",
-        isExternal: true,
+        client: spaProject.title,
+        whatWeBuilt: spaProject.description,
+        href: spaProject.href,
+        linkLabel: spaProject.action,
+        isExternal: false,
       },
     ],
     footerLink: {

@@ -1,9 +1,11 @@
 "use client"
 
+import { spaProject } from "@/content/spa-project"
+import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { Code, Cloud, Smartphone, Palette, Settings, TrendingUp } from "lucide-react"
 
-export default function ServicesGrid() {
+export default function ServicesGrid({ showCaseStudy = false }: { showCaseStudy?: boolean }) {
   const shouldReduceMotion = useReducedMotion()
 
   const services = [
@@ -17,6 +19,7 @@ export default function ServicesGrid() {
     {
       icon: Cloud,
       title: "Custom SaaS Platforms",
+      project: spaProject,
       description: "Scalable software-as-a-service solutions tailored to your business needs",
       color: "from-blue-500 to-blue-600",
       features: ["Cloud Architecture", "Multi-tenant", "API Integration", "Analytics"],
@@ -128,6 +131,8 @@ export default function ServicesGrid() {
               className="h-full"
             >
               <article
+                id={showCaseStudy && service.project ? "custom-software" : undefined}
+                style={showCaseStudy && service.project ? { scrollMarginTop: "7rem" } : undefined}
                 className="group relative h-full flex flex-col items-start text-left rounded-[28px] md:rounded-[32px] bg-[#FFFFFF] dark:bg-[#1D1D1F] p-7 sm:p-8 md:p-9 ring-1 ring-black/5 dark:ring-white/10 shadow-[0_2px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_20px_rgba(0,0,0,0.4)] md:hover:-translate-y-1 md:hover:shadow-[0_12px_32px_rgba(0,0,0,0.09)] dark:md:hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
               >
                 {/* Soft Rounded Squircle Icon Tile with Gradient and Inner Highlight */}
@@ -150,6 +155,11 @@ export default function ServicesGrid() {
                 <p className="text-[16px] leading-relaxed text-[#6E6E73] dark:text-[#A1A1A6] max-w-[34ch]">
                   {service.description}
                 </p>
+                {showCaseStudy && service.project && (
+                  <Link href={service.project.href} className="mt-4 font-semibold text-red-700 hover:underline dark:text-red-400">
+                    Read the spa software case study
+                  </Link>
+                )}
               </article>
             </motion.div>
           ))}

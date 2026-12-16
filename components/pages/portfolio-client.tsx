@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { spaProject } from "@/content/spa-project"
+import SpaProjectCard from "@/components/spa-project-card"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
@@ -51,19 +53,6 @@ export default function PortfolioClient() {
   }
 
   const projects: Project[] = [
-    {
-      title: "Ayuvora — Spa Management System",
-      category: "SaaS Solution",
-      description:
-        "Comprehensive luxury wellness ERP & reception management software featuring instant check-in, real-time therapy room scheduling, therapist allocation, treatment tracking, and point-of-sale billing.",
-      image: "/images/ayuvora-spa.svg",
-      technologies: ["React", "Tailwind CSS", "Reception ERP", "Room Scheduling", "POS & Billing", "Analytics"],
-      liveUrl: "https://ayuvora.vercel.app/",
-      demoUrl: "https://ayuvora.vercel.app/",
-      phone: "9604902393",
-      status: "Live",
-      initialLikes: 68,
-    },
     {
       title: "Worldbox Shipping Pvt. Ltd.",
       category: "Logistics / SEO",
@@ -245,6 +234,7 @@ export default function PortfolioClient() {
 
           {/* Projects Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {(selectedCategory === "All" || spaProject.categories.includes(selectedCategory)) && <SpaProjectCard />}
             {filteredProjects.map((project, index) => {
               const isLiked = !!likedProjects[project.title]
               const totalLikes = (project.initialLikes || 30) + (isLiked ? 1 : 0)
@@ -356,7 +346,7 @@ export default function PortfolioClient() {
                           {project.description}
                         </p>
 
-                        {/* Dedicated Phone Contact Callout for Spa / Client cards */}
+                        {/* Dedicated Phone Contact Callout for client cards */}
                         {project.phone && (
                           <a
                             href={`tel:${project.phone}`}

@@ -1,6 +1,9 @@
+import { spaProject } from "@/content/spa-project"
+
 export type WhatsAppPosition = "hero" | "mid" | "sticky" | "final"
 
 type AnalyticsEvent =
+  | "google_reviews_clicked" | "google_write_review_clicked" | "testimonial_expanded"
   | "page_view" | "app_service_view" | "portfolio_view"
   | "whatsapp_clicked" | "phone_clicked" | "email_clicked" | "get_quote_clicked"
   | "generate_lead" | "demo_started"
@@ -38,12 +41,14 @@ export function chooseAnalytics(allow: boolean) {
   window.dispatchEvent(new Event("analytics-choice"))
 }
 
-export function trackEvent(name: AnalyticsEvent) {
-  if (initialized && consent() === "yes") window.gtag?.("event", name, context)
+export function trackEvent(name: AnalyticsEvent, reviewId?: `review-${number}`) {
+  if (initialized && consent() === "yes") {
+    window.gtag?.("event", name, reviewId ? { ...context, review_id: reviewId } : context)
+  }
 }
 
 // Never send query strings, fragments, dynamic slugs, document titles or form fields.
-const pages = new Set(["/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
+const pages = new Set([spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
   "/pricing", "/services", "/portfolio", "/privacy-policy", "/app-development-company-baramati",
   "/seo-services-baramati", "/website-development-company-baramati", "/website-for-small-business-baramati"])
 
@@ -99,6 +104,18 @@ export function trackWhatsAppClick(page: string, position: WhatsAppPosition) {
 export function trackLink(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a")
   if (!(link instanceof HTMLAnchorElement)) return
+  const placement = link.dataset.spaPlacement
+  if (placement === "hero" || placement === "demo" || placement === "closing") {
+    const event = link.href === spaProject.demo ? "spa_demo_click"
+      : link.href === spaProject.whatsapp ? "spa_whatsapp_click"
+      : link.pathname === spaProject.contact ? "spa_project_enquiry_click" : null
+    if (event) {
+      if (initialized && consent() === "yes") {
+        window.gtag?.("event", event, { ...context, placement, case_study_slug: spaProject.slug })
+      }
+      return
+    }
+  }
   if (link.protocol === "tel:") trackEvent("phone_clicked")
   if (link.protocol === "mailto:") trackEvent("email_clicked")
   if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(link.hostname) ||

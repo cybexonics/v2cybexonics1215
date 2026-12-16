@@ -1,3 +1,4 @@
+import { spaProject } from "@/content/spa-project"
 import { getAllPosts } from "@/lib/blog"
 
 export default function sitemap() {
@@ -97,6 +98,7 @@ export default function sitemap() {
             changeFrequency: "weekly",
             priority: 0.8,
         },
+        { url: `https://www.cybexonics.com${spaProject.href}`, changeFrequency: "monthly", priority: 0.8 },
         ...blogUrls,
     ]
 }
