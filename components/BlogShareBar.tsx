@@ -141,7 +141,7 @@ export default function BlogShareBar({
           }}
           title={copied ? "Link Copied!" : "Quick Share"}
           aria-label="Share this blog post"
-          className="relative inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-600 border border-gray-200 transition-all duration-200 active:scale-95 cursor-pointer select-none"
+          className="relative inline-flex items-center gap-1.5 px-2.5 py-1 text-xs after:absolute after:inset-x-0 after:-inset-y-2.5 font-medium rounded-full bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-600 border border-gray-200 transition-all duration-200 active:scale-95 cursor-pointer select-none"
         >
           {copied ? (
             <>
@@ -178,7 +178,7 @@ export default function BlogShareBar({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 transition-colors duration-150 active:scale-95 shadow-2xs"
+          className="relative inline-flex items-center gap-1 px-3 py-1 text-xs after:absolute after:inset-x-0 after:-inset-y-2.5 font-medium rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 transition-colors duration-150 active:scale-95 shadow-2xs"
           title="Copy link"
         >
           {copied ? (
@@ -199,7 +199,7 @@ export default function BlogShareBar({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-brand-readable transition-colors duration-150 active:scale-95 shadow-2xs"
+            className="relative inline-flex items-center gap-1 px-3 py-1 text-xs after:absolute after:inset-x-0 after:-inset-y-2.5 font-medium rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-brand-readable transition-colors duration-150 active:scale-95 shadow-2xs"
             title="Share via device"
           >
             <Share2 className="w-3 h-3 text-red-600" />
@@ -247,7 +247,7 @@ export default function BlogShareBar({
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition-colors text-left"
+              className="flex items-center gap-2.5 px-3 py-2 min-h-11 text-xs font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition-colors text-left"
             >
               {copied ? (
                 <>
@@ -267,7 +267,7 @@ export default function BlogShareBar({
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors text-left"
+                className="flex items-center gap-2.5 px-3 py-2 min-h-11 text-xs font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors text-left"
               >
                 <Share2 className="w-4 h-4 text-brand-readable" />
                 <span>Device Share...</span>
@@ -338,7 +338,7 @@ export default function BlogShareBar({
           <button
             type="button"
             onClick={handleCopy}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 shadow-xs active:scale-95 ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-11 rounded-xl font-medium text-sm transition-all duration-200 shadow-xs active:scale-95 ${
               copied
                 ? "bg-emerald-600 text-white shadow-emerald-200"
                 : "bg-gray-900 hover:bg-black text-white hover:shadow-md"
@@ -362,7 +362,7 @@ export default function BlogShareBar({
             <button
               type="button"
               onClick={handleNativeShare}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-brand-readable hover:bg-red-700 text-white transition-all duration-200 shadow-xs active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-11 rounded-xl font-medium text-sm bg-brand-readable hover:bg-red-700 text-white transition-all duration-200 shadow-xs active:scale-95"
             >
               <Share2 className="w-4 h-4" />
               <span>Share</span>

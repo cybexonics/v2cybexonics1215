@@ -302,7 +302,7 @@ export default function ContactClient() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50"
+                      className="min-h-11 w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>

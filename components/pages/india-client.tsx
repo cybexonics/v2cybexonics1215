@@ -230,7 +230,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Button
-                  className="inline-flex items-center justify-center rounded-full bg-red-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-red-500/20 transition hover:bg-red-700"
+                  className="min-h-11 inline-flex items-center justify-center rounded-full bg-red-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-red-500/20 transition hover:bg-red-700"
                   onClick={() => scrollToForm()}
                 >
                   Get Best Quote
@@ -238,7 +238,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
                 </Button>
                 <Button
                   variant="outline"
-                  className="inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 px-6 py-3 text-base font-semibold text-slate-100 shadow-sm transition hover:border-red-500 hover:text-red-200"
+                  className="min-h-11 inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 px-6 py-3 text-base font-semibold text-slate-100 shadow-sm transition hover:border-red-500 hover:text-red-200"
                   onClick={() => document.getElementById("india-services")?.scrollIntoView({ behavior: "smooth", block: "start" })}
                 >
                   Our Services
@@ -318,7 +318,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
                   ))}
                 </ul>
                 <Button
-                  className="mt-8 w-full rounded-full bg-red-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-red-500/20 transition hover:bg-red-700"
+                  className="min-h-11 mt-8 w-full rounded-full bg-red-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-red-500/20 transition hover:bg-red-700"
                   onClick={() => scrollToForm(service.title as (typeof serviceOptions)[number])}
                 >
                   Get Quote
@@ -466,7 +466,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
                 </p>
                 <Button
                   asChild
-                  className="mt-8 inline-flex items-center justify-center rounded-full bg-green-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-green-500/20 hover:bg-green-700"
+                  className="min-h-11 mt-8 inline-flex items-center justify-center rounded-full bg-green-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-green-500/20 hover:bg-green-700"
                 >
                   <a href="https://wa.me/919604902393" target="_blank" rel="noreferrer">
                     Message us on WhatsApp
@@ -555,7 +555,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
                 </label>
 
                 <div className="mt-2">
-                  <Button type="submit" className="inline-flex items-center justify-center rounded-full bg-red-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-red-500/20 hover:bg-red-700" disabled={submissionState === "submitting"}>
+                  <Button type="submit" className="min-h-11 inline-flex items-center justify-center rounded-full bg-red-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-red-500/20 hover:bg-red-700" disabled={submissionState === "submitting"}>
                     {submissionState === "submitting" ? (
                       <>
                         <svg className="mr-2 h-5 w-5 animate-spin text-white" viewBox="0 0 24 24">

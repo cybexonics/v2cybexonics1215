@@ -206,7 +206,7 @@ export default function WebsitePricingCards({
                     onClick={() => toggleExpand(plan.id)}
                     aria-expanded={isExpanded}
                     aria-controls={`extra-features-${plan.id}`}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 rounded-md py-1"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 rounded-md py-1 min-h-11 -my-[7px]"
                   >
                     <span>
                       {isExpanded

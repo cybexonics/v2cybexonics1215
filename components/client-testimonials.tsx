@@ -58,7 +58,7 @@ function ReviewCard({ item }: { item: ClientTestimonial }) {
       </blockquote>
       {long && (
         <button type="button" aria-expanded={expanded} aria-controls={item.id}
-          className="mt-2 self-start text-sm font-semibold text-red-600 hover:underline"
+          className="mt-2 self-start relative after:absolute after:inset-x-0 after:-inset-y-3 text-sm font-semibold text-red-600 hover:underline"
           onClick={() => {
             if (!expanded) trackEvent("testimonial_expanded", item.id)
             setExpanded(!expanded)
@@ -119,7 +119,7 @@ export default function ClientTestimonials({ items = testimonials }: { items?: r
           <div className="flex justify-center">
             {Array.from({ length: positions }, (_, i) => (
               <button key={i} type="button" aria-label={`Show reviews starting at review ${i + 1}`}
-                aria-current={active === i ? "true" : undefined} className="grid h-10 w-9 place-items-center"
+                aria-current={active === i ? "true" : undefined} className="grid h-11 w-11 place-items-center"
                 onClick={() => row.current?.children[i].scrollIntoView({ inline: "start", block: "nearest", behavior: reduced ? "auto" : "smooth" })}>
                 <span className={`h-2 rounded-full ${active === i ? "w-5 bg-red-600" : "w-2 bg-gray-300"}`} />
               </button>
