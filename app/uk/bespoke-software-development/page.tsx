@@ -1,3 +1,4 @@
+import { isPublishedStudy } from "@/content/case-studies"
 import Link from "next/link"
 import { UK, meta, Guide, freight } from "../shared"
 
@@ -22,11 +23,11 @@ export default function Page() {
         ["Exporter", "The available total falls to 450 kg. Block confirmation of the full order and invite another grower to offer the missing 50 kg."],
         ["Buyer", "Show the quantity still outstanding. Only mark the order confirmed when the exporter has secured all 500 kg or the buyer has accepted a smaller order."],
       ]} />
-      <section className="border-l-4 border-red-600 pl-6">
+      {isPublishedStudy(freight) && <section className="border-l-4 border-red-600 pl-6">
         <strong>Delivered in India · Worldbox Shipping</strong>
         <h2>Which rules should staff be able to change?</h2>
         <p>For Worldbox, air freight depends on weight while sea freight uses container size. We built those choices into the calculator and gave staff a panel to update the rates it uses. Changing a price and changing the way a shipment is measured are different jobs. <Link href={freight}>Read about the calculator and administration panel</Link>.</p>
-      </section>
+      </section>}
       <Guide title="How much needs building?" rows={[
         ["Adapt", "If a standard CRM already handles your sales process, try adding an approval stage before replacing it."],
         ["Connect", "If sales and dispatch trust their own tools, pass confirmed orders between them. Decide which system can cancel an order."],

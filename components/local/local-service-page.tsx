@@ -1382,7 +1382,8 @@ export default function LocalServicePage({
           </div>
         </section>
 
-        {content.slug === "seo-services-baramati" && <StudyLinks category="SEO, AEO and GEO" />}
+        <StudyLinks category={content.slug === "seo-services-baramati" ? "SEO, AEO and GEO"
+          : content.slug === "app-development-company-baramati" ? "App Development" : "Website Development"} />
         {/* 9. Final CTA Band + NAP + Lazy-Loaded Google Maps Embed */}
         <section
           aria-labelledby="local-final-cta-heading"

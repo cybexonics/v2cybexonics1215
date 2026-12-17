@@ -36,3 +36,5 @@ export const studies = records.filter((s): s is Extract<Study, {status: "publish
   s.status === "published" && /^\/(case-studies|blog)\/[a-z0-9-]+$/.test(s.href))
 
 export const lastChange = studies.reduce((latest, s) => s.modified > latest ? s.modified : latest, "2026-12-17")
+
+export const isPublishedStudy = (href: string) => studies.some(study => study.href === href)

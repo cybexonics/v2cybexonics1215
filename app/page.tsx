@@ -1,3 +1,4 @@
+import FeaturedCaseStudies from "@/components/featured-case-studies"
 import { buildMetadata } from "@/lib/seo"
 import { currentClocks } from "@/lib/clocks"
 
@@ -14,5 +15,5 @@ export const metadata = buildMetadata({
 export const dynamic = "force-dynamic"
 
 export default function HomePage() {
-  return <HomeClient initialClocks={currentClocks()} />
+  return <HomeClient initialClocks={currentClocks()} featured={<FeaturedCaseStudies />} />
 }

@@ -113,7 +113,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-gray-300 hover:text-red-500 transition-colors duration-200">
+                  <Link href={link.href} data-study={link.href === "/case-studies" ? "collection" : undefined} className="text-gray-300 hover:text-red-500 transition-colors duration-200">
                     {link.name}
                   </Link>
                 </li>

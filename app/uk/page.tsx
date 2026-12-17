@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Suspense } from "react"
@@ -28,6 +29,7 @@ export default function Page() {
         <p className="my-5">Ask for a quotation that sets out scope, currency, exclusions, third-party costs and handover terms. If you handle personal information, discuss hosting, access and retention before we price the work. Agree review points, account access and what you’ll receive before work starts.</p>
         <Link href="/portfolio">See our work</Link>
       </section>
+      <StudyLinks uk />
       <div id="quote-form" className="scroll-mt-28">
         <Suspense fallback={<p>Loading the quotation form…</p>}><UKClient /></Suspense>
       </div>

@@ -1,3 +1,4 @@
+import { isPublishedStudy } from "@/content/case-studies"
 import Link from "next/link"
 import { UK, meta, Guide, freight } from "../shared"
 
@@ -17,12 +18,12 @@ export default function Page() {
         ["What will I need to edit content?","Ask for an editor account, a short guide and a practice session using your own text and images. Agree which layout changes require developer help."],
       ]}
     >
-      <section>
+      {isPublishedStudy(freight) && <section>
         <strong>Delivered in India · Worldbox Shipping</strong>
         <h2>What should a freight customer have to know?</h2>
         <p>On the Worldbox website, a visitor can choose import or export, select air or sea freight and enter the relevant shipment details. Someone sending a parcel by air can work with its weight without having to pick a container. They can use the estimate as a starting point when asking the team for a quotation.</p>
         <Link href={freight}>See the Worldbox website journey</Link>
-      </section>
+      </section>}
       <Guide title="Keep the website, rebuild it or add a portal?" rows={[
         ["Retain", "If editors can update services easily, start with the slowest mobile page. Compress heavy images, check keyboard access and test the form with a screen reader."],
         ["Rebuild", "If a shared template stops editors adding useful examples or makes every form hard to use, test one replacement page before moving the rest."],

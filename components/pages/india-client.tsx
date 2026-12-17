@@ -125,7 +125,7 @@ const quoteSchema = z.object({
 
 type QuoteFormValues = z.infer<typeof quoteSchema>
 
-export default function IndiaClient() {
+export default function IndiaClient({ children }: { children: React.ReactNode }) {
   const formRef = useRef<HTMLDivElement | null>(null)
   const [selectedService, setSelectedService] = useState<(typeof serviceOptions)[number]>(serviceOptions[0])
   const [submissionState, setSubmissionState] = useState("idle")
@@ -574,6 +574,7 @@ export default function IndiaClient() {
         </div>
       </section>
 
+      {children}
       <Footer />
     </div>
   )

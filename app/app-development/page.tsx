@@ -1,3 +1,4 @@
+import { isPublishedStudy } from "@/content/case-studies"
 import { faqSchema } from "@/lib/faq-schema"
 import { buildMetadata } from "@/lib/seo"
 import StudyLinks from "@/components/study-links"
@@ -97,7 +98,7 @@ export default function AppDevelopmentPage() {
           <p className={styles.intro}>Start with the task your customer or employee needs to finish. These examples show what we can build around that task.</p>
           <Entries items={applications} />
         </section>
-        <section className="bg-[#102d29] text-white">
+        {isPublishedStudy(spaProject.href) && <section className="bg-[#102d29] text-white">
           <div className={styles.wrap + " grid items-center gap-10 lg:grid-cols-2"}>
             <div>
               <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-[#eed19b]">Featured project</p>
@@ -114,7 +115,7 @@ export default function AppDevelopmentPage() {
               <a className={styles.primary} data-app-placement="project" href={spaProject.demo} target="_blank" rel="noopener noreferrer">Try the free spa demo <ArrowUpRight size={18} aria-hidden /></a>
             </div>
           </div>
-        </section>
+        </section>}
         <section className={styles.wrap}>
           <p className={styles.label}>Platform comparison</p>
           <h2>Android, iOS or both?</h2>
@@ -234,7 +235,7 @@ export default function AppDevelopmentPage() {
             <Estimate />
           </div>
         </section>
-        <StudyLinks category="App Development" />
+        <StudyLinks category="App Development" exclude={[spaProject.href]} />
       </main>
       <Footer />
     </div>

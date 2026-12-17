@@ -16,7 +16,6 @@ import type { PricingPackageLabel } from "@/content/pricing"
 import SchemaMarkup from "@/components/SchemaMarkup"
 import Hero3DBackground from "@/components/hero-3d-background"
 import WhyChooseBento from "@/components/why-choose-bento"
-import SpaProjectCard from "@/components/spa-project-card"
 import ClientTestimonials from "@/components/client-testimonials"
 import StatCounter from "@/components/stat-counter"
 
@@ -33,7 +32,7 @@ const breadcrumbSchema = {
   ],
 }
 
-export default function HomeClient({ initialClocks }: { initialClocks: ReturnType<typeof import("@/lib/clocks").currentClocks> }) {
+export default function HomeClient({ initialClocks, featured }: { featured: React.ReactNode; initialClocks: ReturnType<typeof import("@/lib/clocks").currentClocks> }) {
   const [spotlightPos, setSpotlightPos] = useState({ x: 0, y: 0 })
   const [isBtnHovered, setIsBtnHovered] = useState(false)
   const [selectedAppPlan, setSelectedAppPlan] = useState<PricingPackageLabel>(
@@ -254,9 +253,7 @@ export default function HomeClient({ initialClocks }: { initialClocks: ReturnTyp
       {/* Mobile App Development Section */}
       <MobileAppSection onSelectPackage={handleSelectAppPackage} />
 
-      <section aria-label="Featured project" className="bg-white px-4 pt-16">
-        <SpaProjectCard horizontal />
-      </section>
+      {featured}
 
       <ClientTestimonials />
 

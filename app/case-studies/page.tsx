@@ -1,8 +1,8 @@
 import { buildMetadata } from "@/lib/seo"
 
-import Image from "next/image"
+import StudyCard from "@/components/study-card"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import SchemaMarkup from "@/components/SchemaMarkup"
@@ -45,15 +45,7 @@ export default function CaseStudies() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <Filters categories={categories} items={studies.map(s => ({
           href: s.href, categories: s.categories,
-          card: <article className="h-full overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
-            <Image width={1200} height={630} src={s.image} alt={s.alt} sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 95vw" className="w-full" />
-            <div className="space-y-4 p-6 sm:p-8">
-              <p className="text-sm font-semibold text-red-700">{s.categories.join(" · ")}</p>
-              <h2 className="text-2xl font-bold tracking-tight"><Link data-study="project" className="hover:underline focus-visible:outline-offset-4" href={s.href}>{s.title} <ArrowUpRight aria-hidden className="inline text-red-700" /></Link></h2>
-              <p className="leading-7 text-slate-700">{s.summary}</p>
-              <p className="border-t pt-4 leading-7"><strong>Result</strong> · {s.outcome}</p>
-            </div>
-          </article>,
+          card: <StudyCard study={s} />,
         }))} />
         <Link href="/contact" data-study="enquiry" className="mt-10 inline-flex rounded-full bg-red-700 px-6 py-4 font-semibold text-white hover:bg-red-800">Discuss your project</Link>
       </div>

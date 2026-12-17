@@ -1,5 +1,6 @@
 "use client"
 
+import { isPublishedStudy } from "@/content/case-studies"
 import { spaProject } from "@/content/spa-project"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
@@ -19,7 +20,7 @@ export default function ServicesGrid({ showCaseStudy = false }: { showCaseStudy?
     {
       icon: Cloud,
       title: "Custom SaaS Platforms",
-      project: spaProject,
+      project: isPublishedStudy(spaProject.href) ? spaProject : undefined,
       description: "Scalable software-as-a-service solutions tailored to your business needs",
       color: "from-blue-500 to-blue-600",
       features: ["Cloud Architecture", "Multi-tenant", "API Integration", "Analytics"],

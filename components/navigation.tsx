@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation"
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const mobileToggle = useRef<HTMLButtonElement>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false)
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false)
@@ -58,6 +59,7 @@ export default function Navigation() {
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (mobileToggle.current?.getAttribute("aria-expanded") === "true") mobileToggle.current.focus()
         setIsServicesDropdownOpen(false)
         setIsAboutDropdownOpen(false)
         setIsRegionDropdownOpen(false)
@@ -72,10 +74,11 @@ export default function Navigation() {
     }
   }, [])
 
-  // Top-level nav: exactly 5 items (Home, Services dropdown, Portfolio, Pricing, About dropdown)
+  // Home and the links between the Services and About menus.
   const mainNavItems = [
     { name: "Home", href: "/" },
     { name: "Portfolio", href: "/portfolio" },
+    { name: "Case Studies", href: "/case-studies" },
     { name: "Pricing", href: "/pricing" },
   ]
 
@@ -176,9 +179,9 @@ export default function Navigation() {
               </span>
             </Link>
 
-            {/* Desktop Navigation: Exactly 5 items */}
+            {/* Desktop Navigation */}
             <nav
-              className="hidden lg:flex items-center space-x-1 relative py-1"
+              className="hidden lg:flex whitespace-nowrap items-center space-x-1 relative py-1"
               onMouseLeave={() => {
                 if (!isAboutDropdownOpen && !isServicesDropdownOpen) {
                   setHoveredItem(null)
@@ -333,7 +336,7 @@ export default function Navigation() {
                 </AnimatePresence>
               </div>
 
-              {/* Portfolio & Pricing */}
+              {/* Portfolio, Case Studies & Pricing */}
               {mainNavItems.slice(1).map((item) => {
                 const isHovered = hoveredItem === item.name
                 const isActive = pathname === item.href
@@ -342,6 +345,8 @@ export default function Navigation() {
                   <Link
                     key={item.name}
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    data-study={item.href === "/case-studies" ? "collection" : undefined}
                     onMouseEnter={() => {
                       setIsAboutDropdownOpen(false)
                       setIsServicesDropdownOpen(false)
@@ -563,7 +568,10 @@ export default function Navigation() {
               type="button"
               className="lg:hidden p-1.5 text-neutral-700 hover:text-neutral-950 rounded-full hover:bg-black/5 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              ref={mobileToggle}
               aria-label="Toggle Navigation Menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -579,6 +587,7 @@ export default function Navigation() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-navigation" role="navigation" aria-label="Mobile"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
@@ -666,13 +675,15 @@ export default function Navigation() {
                 </AnimatePresence>
               </div>
 
-              {/* Portfolio & Pricing on Mobile */}
+              {/* Portfolio, Case Studies & Pricing on Mobile */}
               {mainNavItems.slice(1).map((item) => {
                 const isActive = pathname === item.href
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    data-study={item.href === "/case-studies" ? "collection" : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`flex items-center justify-between py-2.5 px-3 rounded-xl text-[15px] transition-colors ${
                       isActive

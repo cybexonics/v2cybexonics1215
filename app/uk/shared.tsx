@@ -1,3 +1,6 @@
+import StudyLinks from "@/components/study-links"
+import { worldbox } from "@/content/case-studies"
+import { spaProject } from "@/content/spa-project"
 import { faqSchema } from "@/lib/faq-schema"
 import { buildMetadata } from "@/lib/seo"
 import type { Metadata } from "next"
@@ -10,7 +13,7 @@ import { services, whatsapp } from "@/lib/uk-services"
 
 const site = "https://www.cybexonics.com"
 const hub = site + "/uk"
-export const freight = "/blog/how-we-built-worldbox-shipping-case-study"
+export const freight = worldbox
 
 export function meta(slug: string, name: string, description: string): Metadata {
   return buildMetadata({
@@ -67,6 +70,9 @@ export function UK({ slug, heading, intro, action, children, questions }: {
       </header>
       <div className="mx-auto max-w-5xl space-y-14 px-5 py-14 text-lg leading-relaxed [&_h2]:mb-5 [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_strong]:text-sm [&_strong]:uppercase [&_strong]:tracking-wider [&_strong]:text-red-700 [&_section_a]:font-semibold [&_section_a]:text-red-700 [&_section_a]:underline [&_section_a]:underline-offset-4">
         {children}
+        {slug === "app-development" && <StudyLinks uk category="App Development" exclude={[spaProject.href]} />}
+        {slug === "bespoke-software-development" && <StudyLinks uk category="Custom Software" exclude={[worldbox]} />}
+        {slug === "web-development" && <StudyLinks uk category="Website Development" exclude={[worldbox]} />}
         {questions && <Guide title="Before you request a quotation" rows={questions} />}
         {service && <aside className="rounded-3xl bg-slate-100 p-6 sm:p-10">
           <h2>What would you like to try first?</h2>

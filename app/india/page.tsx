@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import { buildMetadata } from "@/lib/seo"
 
 import IndiaClient from "@/components/pages/india-client"
@@ -8,5 +9,5 @@ export const metadata = buildMetadata({
 })
 
 export default function IndiaPage() {
-  return <IndiaClient />
+  return <IndiaClient><StudyLinks /></IndiaClient>
 }

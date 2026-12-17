@@ -1,3 +1,4 @@
+import { isPublishedStudy, worldbox } from "@/content/case-studies"
 import { faqSchema } from "@/lib/faq-schema"
 import { buildMetadata } from "@/lib/seo"
 import StudyLinks from "@/components/study-links"
@@ -141,21 +142,21 @@ export default function CustomSoftwarePage() {
             <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-red-300">Delivered projects</p>
             <h2>What we’ve built</h2>
             <div className="mt-10 grid gap-12 md:grid-cols-2">
-              <article className={styles.project}>
+              {isPublishedStudy(spaProject.href) && <article className={styles.project}>
                 <Smartphone aria-hidden className="text-red-300" size={32} />
                 <h3>Confidential wellness software</h3>
                 <p>Reception needed to recognise returning guests while managers needed reliable revenue records. Staff can find a guest by phone number and record the visit on Android. Managers can review it on the web.</p>
                 <p>We stored the amount charged with each visit. When a treatment’s menu price changes, past revenue stays intact.</p>
                 <Link href={spaProject.href} data-software-placement="wellness">Read the spa software case study <ArrowRight aria-hidden size={18} /></Link>
                 <p><a href={spaProject.demo} target="_blank" rel="noopener noreferrer" data-software-placement="wellness_demo">Try the Spa OS demo <ArrowUpRight aria-hidden size={17} /></a> Use fictional guest details only.</p>
-              </article>
-              <article className={styles.project}>
+              </article>}
+              {isPublishedStudy(worldbox) && <article className={styles.project}>
                 <Ship aria-hidden className="text-red-300" size={32} />
                 <h3>Worldbox Shipping</h3>
                 <p>Customers needed a freight estimate without an exchange of emails. The quotation tool asks whether the shipment is an import or export, then asks for container size for sea freight or weight for air freight.</p>
                 <p>We connected the estimator to rates maintained in an admin panel. Staff can update pricing as it changes, edit service pages and publish shipping news without a code change.</p>
-                <Link href="/blog/how-we-built-worldbox-shipping-case-study" data-software-placement="shipping">Read the Worldbox case study <ArrowRight aria-hidden size={18} /></Link>
-              </article>
+                <Link href={worldbox} data-software-placement="shipping">Read the Worldbox case study <ArrowRight aria-hidden size={18} /></Link>
+              </article>}
             </div>
           </div>
         </section>
@@ -202,7 +203,7 @@ export default function CustomSoftwarePage() {
           </div>
           <IdeaForm />
         </section>
-        <StudyLinks category="Custom Software" />
+        <StudyLinks category="Custom Software" exclude={[spaProject.href, worldbox]} />
       </main>
       <Footer />
     </div>

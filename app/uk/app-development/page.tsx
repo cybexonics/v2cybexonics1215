@@ -1,3 +1,5 @@
+import { isPublishedStudy } from "@/content/case-studies"
+import { spaProject } from "@/content/spa-project"
 import Link from "next/link"
 import { UK, meta, Guide } from "../shared"
 
@@ -28,11 +30,11 @@ export default function Page() {
         <p>A doctor offers a free slot. A medical representative requests it on a phone. A coordinator sees the pending request in a web queue and can suggest a different time. All three views read the same appointment record, so the old time no longer appears available once reserved.</p>
         <p className="mt-4">If your existing portal can read and update that record with the right permissions, keep it for the coordinator. You could trial the other two views behind separate sign-ins before commissioning several apps. <Link href="/uk/bespoke-software-development">Explore access and approval rules</Link>.</p>
       </section>
-      <section>
+      {isPublishedStudy(spaProject.href) && <section>
         <strong>Delivered in India</strong>
         <h2>From reception to a manager’s screen</h2>
-        <p>In our spa software, reception records a visit and the amount charged on Android. The manager can check that visit on the web without asking staff to retype the bill. <Link href="/case-studies/spa-management-software">Follow a visit through the system</Link>.</p>
-      </section>
+        <p>In our spa software, reception records a visit and the amount charged on Android. The manager can check that visit on the web without asking staff to retype the bill. <Link href={spaProject.href}>Follow a visit through the system</Link>.</p>
+      </section>}
     </UK>
   )
 }
