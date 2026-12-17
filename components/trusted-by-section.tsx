@@ -100,14 +100,17 @@ const TrustedBySection = () => {
                 whileHover={{ scale: 1.05 }}
   >
     <div className="w-32 h-16 relative">
-      <Image
-        src={client.logo}
-        alt={client.name}
-        sizes="128px"
-        loading="lazy"
-        fill
-        className="object-contain  transition duration-300"
-      />
+      <picture>
+        <source media="(max-resolution: 1.5dppx)" srcSet={client.logo.replace(".webp", "-96.webp")} />
+        <Image
+          src={client.logo}
+          alt={client.name}
+          sizes="128px"
+          loading="lazy"
+          fill
+          className="object-contain  transition duration-300"
+        />
+      </picture>
     </div>
   </motion.a>
 ))}
