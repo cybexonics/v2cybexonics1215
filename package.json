@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build && npm run seo:check",
+    "indexnow": "node scripts/indexnow.mjs",
     "seo:check": "node --experimental-strip-types scripts/seo-check.ts",
     "dev": "next dev -p 3000 -H 0.0.0.0",
     "lint": "next lint",
