@@ -57,16 +57,6 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
 
   // Staggered reveal configuration:
   // 80ms stagger between lines, cubic-bezier ease [0.16, 1, 0.3, 1], opacity 0->1 + translateY 20px->0
-  const lineReveal = (index: number) => ({
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: 0.7,
-      delay: index * 0.08,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  })
-
   const stats = [
     { number: "50+", label: "Projects Completed" },
     { number: "25+", label: "Happy Clients" },
@@ -129,14 +119,14 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
             {/* Logo and Headline - Staggered Line 0 & 1 */}
             <div className="mb-8">
               <motion.h1
-                {...lineReveal(0)}
-                className="text-6xl md:text-8xl font-bold mb-4 bg-gradient-to-r from-black via-gray-800 to-red-600 bg-clip-text text-transparent tracking-tight"
+                style={{ animationDelay: "0ms" }}
+                className="hero-rise text-6xl md:text-8xl font-bold mb-4 bg-gradient-to-r from-black via-gray-800 to-red-600 bg-clip-text text-transparent tracking-tight"
               >
                 CYBEXONICS
               </motion.h1>
               <motion.p
-                {...lineReveal(1)}
-                className="text-xl md:text-2xl text-gray-600 font-light"
+                style={{ animationDelay: "80ms" }}
+                className="hero-rise text-xl md:text-2xl text-gray-600 font-light"
               >
                 IT Consultants Pvt. Ltd.
               </motion.p>
@@ -144,8 +134,8 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
 
             {/* Main Heading - Staggered Line 2 with 8s Animated Gradient Text */}
             <motion.h2
-              {...lineReveal(2)}
-              className="text-3xl md:text-5xl font-semibold mb-6 leading-tight text-neutral-900"
+              style={{ animationDelay: "160ms" }}
+                className="hero-rise text-3xl md:text-5xl font-semibold mb-6 leading-tight text-neutral-900"
             >
               You Imagine.{" "}
               <span className="animate-gradient-text font-bold">
@@ -154,17 +144,16 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
             </motion.h2>
 
             {/* Subheading - Staggered Line 3 */}
-            <motion.p
-              {...lineReveal(3)}
+            <p
               className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed"
             >
               From websites and mobile applications to custom software, AI automation and digital growth, we engineer technology solutions for businesses in India and worldwide.
-            </motion.p>
+            </p>
 
             {/* CTA Buttons - Staggered Line 4 with Radial Spotlight Micro-interaction */}
             <motion.div
-              {...lineReveal(4)}
-              className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+              style={{ animationDelay: "320ms" }}
+                className="hero-rise flex flex-col sm:flex-row gap-6 justify-center items-center"
             >
               <Link
                 href="/services"

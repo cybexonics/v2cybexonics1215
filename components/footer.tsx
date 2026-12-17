@@ -60,7 +60,7 @@ export default function Footer() {
             <div className="flex items-start gap-3 mb-4">
               <div className="relative w-9 h-9 flex items-center justify-center shrink-0 mt-0.5">
                 <Image
-                  src="/images/logo_1080.png"
+                  src="/images/logo_1080.webp"
                   alt="CYBEXONICS Logo"
                   width={36}
                   height={36}

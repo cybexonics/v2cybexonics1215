@@ -216,7 +216,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[linear-gradient(180deg,rgba(15,23,42,0.12),transparent)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
               <p className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-200">
                 <span className="text-base">🇮🇳</span>
                 India Services
@@ -245,7 +245,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1 }}>
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1 }}>
               <div className="rounded-[32px] border border-white/10 bg-slate-900/80 p-8 shadow-2xl shadow-black/40">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="rounded-3xl border border-white/10 bg-slate-950/80 p-6">

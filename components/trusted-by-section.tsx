@@ -12,32 +12,32 @@ const TrustedBySection = () => {
       id: 1,
       name: 'worldboxShipping Pvt Ltd',
       website: "https://www.worldboxshipping.com/",
-      logo: '/logo/worldboxshipping.png',
+      logo: '/logo/worldboxshipping.webp',
     },
     {
       id: 2,
       name: 'Lifelongwellness',
       website: "https://www.lifelongwellness.co.in/",
-      logo: '/logo/lifelongwellness.png',
+      logo: '/logo/lifelongwellness.webp',
     },
     {
       id: 3,
       name: 'Darshan-uniforms',
       website: "https://www.darshan-uniform.com/",
-      logo: '/logo/Darshan-uniforms.png',
+      logo: '/logo/Darshan-uniforms.webp',
     },
     {
       id: 4,
       name: 'Suzumi Wellness',
       website: "https://www.suzumiwellness.com/",
-      logo: '/logo/suzumi-wellness.png',
+      logo: '/logo/suzumi-wellness.webp',
       
     },
     {
       id: 5,
       name: 'Skin world beauty',
       website: "https://skinworldbeauty.com/",
-      logo: '/logo/skin-world-beauty.png',
+      logo: '/logo/skin-world-beauty.webp',
       
     },
     
@@ -100,6 +100,8 @@ const TrustedBySection = () => {
       <Image
         src={client.logo}
         alt={client.name}
+        sizes="128px"
+        loading="lazy"
         fill
         className="object-contain  transition duration-300"
       />

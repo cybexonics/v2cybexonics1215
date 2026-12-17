@@ -176,3 +176,10 @@ body {
 .animate-scroll {
     animation: scroll-left linear infinite;
 }
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes hero-rise {
+        from { transform: translateY(20px); }
+        to { transform: translateY(0); }
+    }
+    .hero-rise { animation: hero-rise 700ms cubic-bezier(.16,1,.3,1) backwards; }
+}
