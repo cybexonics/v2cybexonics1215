@@ -19,3 +19,12 @@ jobs:
       - run: pnpm exec tsc --noEmit
       - name: Build and run seo:check
         run: npm run build
+      - name: Check mobile performance budgets
+        run: |
+          npm install --prefix "$RUNNER_TEMP/perf-tools" --no-audit --no-fund lighthouse@13.9.0
+          export PATH="$RUNNER_TEMP/perf-tools/node_modules/.bin:$PATH"
+          npm start -- -H 127.0.0.1 -p 3000 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 2 --fail --silent http://127.0.0.1:3000/ > /dev/null
+          node scripts/performance-check.mjs
