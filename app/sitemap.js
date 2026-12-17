@@ -98,6 +98,7 @@ export default function sitemap() {
             changeFrequency: "weekly",
             priority: 0.8,
         },
+        { url: "https://www.cybexonics.com/custom-software-development", changeFrequency: "monthly", priority: 0.9 },
         { url: "https://www.cybexonics.com/app-development", changeFrequency: "monthly", priority: 0.9 },
         { url: `https://www.cybexonics.com${spaProject.href}`, changeFrequency: "monthly", priority: 0.8 },
         ...blogUrls,

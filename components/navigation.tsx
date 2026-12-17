@@ -81,6 +81,7 @@ export default function Navigation() {
 
   const servicesDropdownItems = [
     { name: "Website Development", href: "/website-development-company-baramati" },
+    { name: "Custom Software Development", href: "/custom-software-development" },
     { name: "Mobile Apps", href: "/app-development" },
     { name: "SEO", href: "/seo-services-baramati" },
     { name: "Areas We Serve", href: "/india" },
@@ -103,6 +104,7 @@ export default function Navigation() {
   const isServicesActive = [
     "/services",
     "/website-development-company-baramati",
+    "/custom-software-development",
     "/app-development",
     "/app-development-company-baramati",
     "/seo-services-baramati",

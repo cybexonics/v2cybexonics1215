@@ -202,6 +202,7 @@ export default function AppDevelopmentPage() {
               <h2>One team for the app and the office</h2>
               <p className={styles.intro}>Our IT consulting and custom business software work covers both sides of the workflow. You can discuss a field worker’s mobile screen and a manager’s web approval process with the same team.</p>
               <p className={styles.intro}>We agree on scope directly, including administration tools, integration responsibilities and ongoing technical support options.</p>
+              <p className={styles.intro}>Planning a system for several teams or organisations? Explore <Link className="font-semibold underline underline-offset-4" href="/custom-software-development">custom software development</Link> beyond the mobile app.</p>
               <Link className={styles.link} href="/app-development-company-baramati">App development in Baramati</Link>
             </div>
           </div>

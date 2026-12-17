@@ -161,9 +161,14 @@ export default function ServicesGrid({ showCaseStudy = false }: { showCaseStudy?
                   {service.description}
                 </p>
                 {showCaseStudy && service.project && (
-                  <Link href={service.project.href} className="mt-4 font-semibold text-red-700 hover:underline dark:text-red-400">
-                    Read the spa software case study
-                  </Link>
+                  <>
+                    <Link href="/custom-software-development" className="mt-4 font-semibold text-red-700 hover:underline dark:text-red-400">
+                      Custom Software Development
+                    </Link>
+                    <Link href={service.project.href} className="mt-2 font-semibold text-red-700 hover:underline dark:text-red-400">
+                      Read the spa software case study
+                    </Link>
+                  </>
                 )}
               </article>
             </motion.div>

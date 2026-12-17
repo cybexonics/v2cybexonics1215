@@ -48,7 +48,7 @@ export function trackEvent(name: AnalyticsEvent, reviewId?: `review-${number}`) 
 }
 
 // Never send query strings, fragments, dynamic slugs, document titles or form fields.
-const pages = new Set(["/app-development", spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
+const pages = new Set(["/custom-software-development", "/app-development", spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
   "/pricing", "/services", "/portfolio", "/privacy-policy", "/app-development-company-baramati",
   "/seo-services-baramati", "/website-development-company-baramati", "/website-for-small-business-baramati"])
 
@@ -110,9 +110,30 @@ export function trackAppInteraction(
   }
 }
 
+// Only fixed event names and placements may enter the analytics payload.
+const softwareClicks = new Map([
+  ["hero", "software_discuss_click"],
+  ["concepts", "software_discuss_click"],
+  ["quote", "software_discuss_click"],
+  ["discussion", "software_whatsapp_click"],
+  ["wellness", "software_case_study_click"],
+  ["shipping", "software_case_study_click"],
+  ["wellness_demo", "software_demo_click"],
+])
+
 export function trackLink(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a")
   if (!(link instanceof HTMLAnchorElement)) return
+  const software = link.dataset.softwarePlacement
+  const softwareEvent = software && softwareClicks.get(software)
+  if (softwareEvent) {
+    if (initialized && consent() === "yes") {
+      window.gtag?.("event", softwareEvent, {
+        ...context, placement: software, service_category: "custom_software_development",
+      })
+    }
+    return
+  }
   const app = link.dataset.appPlacement
   if (app === "hero" || app === "comparison" || app === "pricing") {
     trackAppInteraction("app_quote_click", app)
