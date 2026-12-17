@@ -168,7 +168,7 @@ export default function BlogShareBar({
   // Variant: Inline (e.g., right under the article headline)
   if (variant === "inline") {
     return (
-      <div className={`flex flex-wrap items-center gap-2 pt-3 ${className}`}>
+      <div className={`flex flex-wrap items-center gap-x-2 gap-y-3 pt-3 ${className}`}>
         <span className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-1.5 mr-1">
           <Share2 className="w-3.5 h-3.5 text-brand-readable" />
           Share:
@@ -208,19 +208,21 @@ export default function BlogShareBar({
         )}
 
         {/* Social Share Buttons */}
-        {shareLinks.map((link) => (
-          <a
-            key={link.name}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Share on ${link.name}`}
-            className={`p-1.5 rounded-full border transition-all duration-150 active:scale-95 shadow-2xs ${link.bg}`}
-            title={`Share on ${link.name}`}
-          >
-            {link.icon}
-          </a>
-        ))}
+        <div className="flex items-center">
+          {shareLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Share on ${link.name}`}
+              className="grid h-11 w-11 place-items-center rounded-full active:scale-95"
+              title={`Share on ${link.name}`}
+            >
+              <span aria-hidden="true" className={`rounded-full border p-1.5 shadow-2xs transition-colors ${link.bg}`}>{link.icon}</span>
+            </a>
+          ))}
+        </div>
       </div>
     )
   }
@@ -379,7 +381,7 @@ export default function BlogShareBar({
                 rel="noopener noreferrer"
                 aria-label={`Share on ${link.name}`}
                 title={`Share on ${link.name}`}
-                className={`p-2.5 rounded-xl border transition-all duration-150 active:scale-95 shadow-xs ${link.bg}`}
+                className={`grid h-11 w-11 place-items-center rounded-xl border transition-all duration-150 active:scale-95 shadow-xs ${link.bg}`}
               >
                 {link.icon}
               </a>
