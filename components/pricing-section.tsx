@@ -4,9 +4,10 @@ import { useState } from "react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
-import PricingModal from "@/components/PricingModal"
+import PricingModal from "@/components/lazy-pricing-modal"
 import WebsitePricingCards from "@/components/pricing/website-pricing-cards"
 import type { PricingPackageLabel } from "@/content/pricing"
+
 
 export default function PricingSection() {
   const shouldReduceMotion = useReducedMotion()

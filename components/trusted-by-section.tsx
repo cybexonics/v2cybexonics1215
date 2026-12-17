@@ -1,10 +1,11 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import { useState } from 'react'
 
 const TrustedBySection = () => {
+  const reduceMotion = useReducedMotion()
   const [isHovered, setIsHovered] = useState(false)
 
   const clients = [
@@ -78,12 +79,12 @@ const TrustedBySection = () => {
           <div className="flex gap-12 items-center">
             <motion.div
               animate={{
-                x: isHovered ? 0 : -2000,
+                x: isHovered || reduceMotion ? 0 : -1040,
               }}
               transition={{
-                duration: isHovered ? 0 : 30,
+                duration: isHovered || reduceMotion ? 0 : 30,
                 ease: isHovered ? 'easeInOut' : 'linear',
-                repeat: isHovered ? 0 : Infinity,
+                repeat: isHovered || reduceMotion ? 0 : Infinity,
               }}
               className="flex gap-12 whitespace-nowrap"
             >
@@ -91,6 +92,8 @@ const TrustedBySection = () => {
             <motion.a
                 key={`${client.id}-${index}`}
                 href={client.website}
+                tabIndex={index >= clients.length ? -1 : undefined}
+                aria-hidden={index >= clients.length || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 h-20 w-40 flex items-center justify-center bg-[var(--section-white)] rounded-lg shadow-sm border border-black/5 dark:border-white/10 hover:shadow-md transition-shadow duration-300 group cursor-pointer overflow-hidden"

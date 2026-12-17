@@ -1,23 +1,27 @@
 "use client"
 
-import { useState, useRef } from "react"
+import dynamic from "next/dynamic"
+import PricingModal from "@/components/lazy-pricing-modal"
+import { useEffect, useState, useRef } from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import ServicesGrid from "@/components/services-grid"
 import TrustedBySection from "@/components/trusted-by-section"
-import PricingSection from "@/components/pricing-section"
-import MobileAppSection from "@/components/pricing/mobile-app-section"
-import PricingModal from "@/components/PricingModal"
 import type { PricingPackageLabel } from "@/content/pricing"
 import SchemaMarkup from "@/components/SchemaMarkup"
-import Hero3DBackground from "@/components/hero-3d-background"
+
 import WhyChooseBento from "@/components/why-choose-bento"
-import ClientTestimonials from "@/components/client-testimonials"
+
 import StatCounter from "@/components/stat-counter"
+
+const PricingSection = dynamic(() => import("@/components/pricing-section"))
+const MobileAppSection = dynamic(() => import("@/components/pricing/mobile-app-section"))
+const Hero3DBackground = dynamic(() => import("@/components/hero-3d-background"), { ssr: false })
+const ClientTestimonials = dynamic(() => import("@/components/client-testimonials"))
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -57,6 +61,22 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
 
   // Staggered reveal configuration:
   // 80ms stagger between lines, cubic-bezier ease [0.16, 1, 0.3, 1], opacity 0->1 + translateY 20px->0
+  const reduced = useReducedMotion()
+  const [painted, setPainted] = useState(false)
+  useEffect(() => {
+    let idle: number | undefined
+    const start = () => {
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(() => setPainted(true), { timeout: 1500 })
+      else setPainted(true)
+    }
+    if (document.readyState === "complete") start()
+    else window.addEventListener("load", start, { once: true })
+    return () => {
+      window.removeEventListener("load", start)
+      if (idle !== undefined) window.cancelIdleCallback(idle)
+    }
+  }, [])
+
   const stats = [
     { number: "50+", label: "Projects Completed" },
     { number: "25+", label: "Happy Clients" },
@@ -72,12 +92,16 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 bg-[var(--section-white)] relative overflow-hidden transition-colors duration-300">
         {/* Abstract 3D Depth Layer (Three.js Particle/Node Network & Low-Poly Wireframe) */}
-        <Hero3DBackground />
+        {painted && !reduced ? <Hero3DBackground /> : (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden flex items-center justify-end">
+            <div className="hero-mesh w-[320px] sm:w-[480px] md:w-[620px] lg:w-[720px] aspect-square opacity-[0.18] translate-x-12 sm:translate-x-20 -translate-y-6" />
+          </div>
+        )}
 
         {/* Floating Subtle Ambient Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
-            animate={{
+            animate={reduced ? {} : {
               y: [0, -20, 0],
               rotate: [0, 5, 0],
             }}
@@ -89,7 +113,7 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
             className="absolute top-20 left-10 w-20 h-20 bg-red-100 rounded-2xl opacity-50"
           />
           <motion.div
-            animate={{
+            animate={reduced ? {} : {
               y: [0, 20, 0],
               rotate: [0, -5, 0],
             }}
@@ -101,7 +125,7 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
             className="absolute top-40 right-20 w-16 h-16 bg-blue-100 rounded-full opacity-35"
           />
           <motion.div
-            animate={{
+            animate={reduced ? {} : {
               y: [0, -15, 0],
               x: [0, 10, 0],
             }}

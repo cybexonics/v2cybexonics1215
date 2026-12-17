@@ -38,7 +38,7 @@ export default function Hero3DBackground() {
       return fallback()
     }
     renderer.setSize(container.clientWidth, container.clientHeight)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.25 : 2))
     container.appendChild(renderer.domElement)
 
     // IT Consulting Theme: Abstract Connected Node Network + Low-Poly Geometric Core
@@ -182,14 +182,18 @@ export default function Hero3DBackground() {
 
     // Animation Loop
     let animationFrameId: number
-    const animate = () => {
+    let lastFrame = 0
+    const animate = (now: number) => {
       animationFrameId = requestAnimationFrame(animate)
 
+      if (now - lastFrame < 32) return
+      const step = Math.min(3, (now - lastFrame) / (1000 / 60))
+      lastFrame = now
       // Very slow auto-rotation
-      group.rotation.y += 0.0012
-      group.rotation.x += 0.0006
-      innerCore.rotation.y -= 0.0018
-      innerCore.rotation.z += 0.001
+      group.rotation.y += 0.0012 * step
+      group.rotation.x += 0.0006 * step
+      innerCore.rotation.y -= 0.0018 * step
+      innerCore.rotation.z += 0.001 * step
 
       // Subtle parallax interpolation (ease-out)
       mouseX += (targetX - mouseX) * 0.05
@@ -206,10 +210,15 @@ export default function Hero3DBackground() {
       fallback()
     }
     surface.addEventListener("webglcontextlost", onLoss)
-    animate()
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animationFrameId)
+      if (entry.isIntersecting && !surface.hidden) animationFrameId = requestAnimationFrame(animate)
+    })
+    visibility.observe(container)
 
     // Cleanup
     return () => {
+      visibility.disconnect()
       surface.removeEventListener("webglcontextlost", onLoss)
       cancelAnimationFrame(animationFrameId)
       window.removeEventListener("mousemove", handleMouseMove)

@@ -85,6 +85,7 @@ export function syncAnalytics(path: string) {
     })
     const script = document.createElement("script")
     script.async = true
+    script.fetchPriority = "low"
     script.referrerPolicy = "no-referrer"
     script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
     document.head.appendChild(script)
