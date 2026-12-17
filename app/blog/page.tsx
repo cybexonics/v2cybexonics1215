@@ -1,38 +1,16 @@
+import { buildMetadata } from "@/lib/seo"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import { getAllPosts } from "@/lib/blog"
 import Link from "next/link"
-import type { Metadata } from "next"
+
 import SchemaMarkup from "@/components/SchemaMarkup"
 import BlogShareBar from "@/components/BlogShareBar"
 
-export const metadata: Metadata = {
-  title: "Blog — Web Development & SEO Insights",
+export const metadata = buildMetadata({
+  path: "/blog", title: "Blog — Web Development & SEO Insights",
   description: "Expert articles on web development, SEO, mobile apps and IT from Cybexonics — IT consultants in Baramati, Pune.",
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    title: "Blog — Web Development & SEO Insights",
-    description: "Expert articles on web development, SEO, mobile apps and IT from Cybexonics — IT consultants in Baramati, Pune.",
-    url: "/blog",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Cybexonics",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog — Web Development & SEO Insights",
-    description: "Expert articles on web development, SEO, mobile apps and IT from Cybexonics — IT consultants in Baramati, Pune.",
-    images: ["/og-image.jpg"],
-  },
-}
+})
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

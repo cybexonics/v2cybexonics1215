@@ -1,7 +1,8 @@
+import { buildMetadata } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import StudyLinks from "@/components/study-links"
 import { studies } from "@/content/case-studies"
-import type { Metadata } from "next"
+
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import Navigation from "@/components/navigation"
@@ -18,14 +19,11 @@ const url = site + project.href
 const study = studies.find(s => s.href === project.href)
 const images = [{ url: site + project.image, width: 1200, height: 630, alt: "Illustrative spa check-in and revenue screens with sample data" }]
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: url },
-  robots: { index: true, follow: true },
-  openGraph: { locale: "en_IN", modifiedTime: study?.modified, type: "article", url, title, description, images },
-  twitter: { card: "summary_large_image", title, description, images },
-}
+export const metadata = buildMetadata({
+  path: "/case-studies/spa-management-software", title, description,
+  image: images[0].url, alt: images[0].alt,
+  type: "article", modifiedTime: study?.modified,
+})
 
 const schema = [
   {

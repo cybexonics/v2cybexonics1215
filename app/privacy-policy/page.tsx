@@ -1,12 +1,8 @@
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy policy for Cybexonics IT Consultants Pvt. Ltd. and its apps and products.',
-  robots: { index: true, follow: true },
-  openGraph: { url: '/privacy-policy' },
-  alternates: {
-    canonical: '/privacy-policy',
-  },
-};
+import { buildMetadata } from "@/lib/seo"
+export const metadata = buildMetadata({
+  path: "/privacy-policy", title: "Privacy Policy",
+  description: "Privacy policy for Cybexonics IT Consultants Pvt. Ltd. and its apps and products.",
+})
 
 export default function PrivacyPolicyPage() {
   return (

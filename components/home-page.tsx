@@ -11,7 +11,7 @@ import WhyChooseBento from "@/components/why-choose-bento"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-export default function HomePageContent() {
+export default function HomePageContent({ initialClocks }: { initialClocks: ReturnType<typeof import("@/lib/clocks").currentClocks> }) {
   const stats = [
     { number: "50+", label: "Projects Completed" },
     { number: "25+", label: "Happy Clients" },
@@ -174,7 +174,7 @@ export default function HomePageContent() {
       <ServicesGrid />
 
       {/* Why Choose CYBEXONICS Bento Grid Section */}
-      <WhyChooseBento />
+      <WhyChooseBento initialClocks={initialClocks} />
 
       {/* Pricing Section */}
       <section className="relative w-full py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-[var(--section-grey)] transition-colors duration-300">

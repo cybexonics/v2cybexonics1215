@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo"
 import StudyLinks from "@/components/study-links"
 import { studies } from "@/content/case-studies"
 import Navigation from "@/components/navigation"
@@ -28,36 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = rawTitle.replace(/\s*\|\s*Cybexonics\s*$/i, "").trim()
   const description = post.meta_description || post.description
 
-  return {
-    title,
-    description,
-    robots: { index: true, follow: true },
-    alternates: {
-      canonical: `https://www.cybexonics.com/blog/${post.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `/blog/${post.slug}`,
-      type: "article",
-      locale: "en_IN", modifiedTime: study?.modified,
-      publishedTime: post.date,
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: study?.alt ?? post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-  }
+  return buildMetadata({
+    path: "/blog/" + post.slug, title, description, type: "article", image,
+    alt: study?.alt ?? post.title, publishedTime: post.date, modifiedTime: study?.modified,
+  })
 }
 
 export async function generateStaticParams() {

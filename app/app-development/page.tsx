@@ -1,5 +1,6 @@
+import { buildMetadata } from "@/lib/seo"
 import StudyLinks from "@/components/study-links"
-import type { Metadata } from "next"
+
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle } from "lucide-react"
@@ -20,11 +21,10 @@ const description = "Build custom Android, iOS and cross-platform applications w
 const images = [{ url: site + "/images/app-development.png", width: 1200, height: 630, alt: "Mobile app development by Cybexonics. A delivery app and dispatch dashboard with sample data." }]
 const headline = "Custom Mobile App Development for Businesses and Startups"
 
-export const metadata: Metadata = {
-  title: { absolute: title }, description, alternates: { canonical: url },
-  openGraph: { type: "website", siteName: "Cybexonics", title, description, url, images },
-  twitter: { card: "summary_large_image", title, description, images },
-}
+export const metadata = buildMetadata({
+  path: "/app-development", title, description,
+  image: images[0].url, alt: images[0].alt,
+})
 
 const schema = [
   {

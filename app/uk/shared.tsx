@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, MessageCircle } from "lucide-react"
@@ -11,14 +12,10 @@ const hub = site + "/uk"
 export const freight = "/blog/how-we-built-worldbox-shipping-case-study"
 
 export function meta(slug: string, name: string, description: string): Metadata {
-  const title = name + " | Cybexonics"
-  const url = slug ? hub + "/" + slug : hub
-  const images = [{ url: site + "/images/uk-" + (slug || "hub") + ".png", width: 1200, height: 630, alt: name }]
-  return {
-    title: { absolute: title }, description, alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", locale: "en_GB", images },
-    twitter: { card: "summary_large_image", title, description, images },
-  }
+  return buildMetadata({
+    path: slug ? "/uk/" + slug : "/uk", title: name, description,
+    image: "/images/uk-" + (slug || "hub") + ".png", alt: name,
+  })
 }
 
 type Rows = [string, string][]

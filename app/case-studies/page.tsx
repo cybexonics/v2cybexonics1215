@@ -1,4 +1,5 @@
-import type { Metadata } from "next"
+import { buildMetadata } from "@/lib/seo"
+
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -13,11 +14,10 @@ const url = site + "/case-studies"
 const title = "App, Software and Website Case Studies | Cybexonics"
 const description = "Follow a visit from Android check-in to a web dashboard and see how Worldbox Shipping handles freight estimates and rate changes."
 const images = [{ url: site + "/images/study-collection.png", width: 1200, height: 630, alt: "Cybexonics case studies in app, software and website development" }]
-export const metadata: Metadata = {
-  title: { absolute: title }, description, alternates: { canonical: url }, robots: { index: true, follow: true },
-  openGraph: { type: "website", url, locale: "en_IN", title, description, images },
-  twitter: { card: "summary_large_image", title, description, images },
-}
+export const metadata = buildMetadata({
+  path: "/case-studies", title, description,
+  image: images[0].url, alt: images[0].alt,
+})
 
 const schema = [
   { "@context": "https://schema.org", "@type": "CollectionPage", url, name: title, description,

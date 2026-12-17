@@ -1,3 +1,4 @@
+import { SITE_URL as SITE } from "@/lib/seo"
 import Analytics from "@/components/analytics"
 import type React from "react"
 import type { Metadata } from "next"
@@ -8,7 +9,7 @@ import SchemaMarkup from "@/components/SchemaMarkup"
 
 const inter = Inter({ subsets: ["latin"], display: "swap" })
 
-const SITE = "https://www.cybexonics.com"
+
 
 const organizationSchema = {
   "@context": "https://schema.org",
