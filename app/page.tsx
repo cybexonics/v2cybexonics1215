@@ -1,3 +1,4 @@
+import { currentClocks } from "@/lib/clocks"
 import type { Metadata } from "next"
 import HomeClient from "@/components/pages/home-client"
 
@@ -35,6 +36,8 @@ export const metadata: Metadata = {
   },
 }
 
+export const dynamic = "force-dynamic"
+
 export default function HomePage() {
-  return <HomeClient />
+  return <HomeClient initialClocks={currentClocks()} />
 }

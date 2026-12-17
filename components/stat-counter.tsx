@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { useInView } from "framer-motion"
+import { useInView, useReducedMotion } from "framer-motion"
 
 interface StatCounterProps {
   number: string
@@ -11,11 +11,11 @@ interface StatCounterProps {
 export default function StatCounter({ number, label }: StatCounterProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-40px" })
-  const [displayValue, setDisplayValue] = useState(
-    number === "24/7" ? "0/0" : "0" + (number.includes("+") ? "+" : "")
-  )
+  const [displayValue, setDisplayValue] = useState(number)
+  const reduced = useReducedMotion()
 
   useEffect(() => {
+    if (reduced) { setDisplayValue(number); return }
     if (!isInView) return
 
     let startTime: number | null = null
@@ -65,7 +65,7 @@ export default function StatCounter({ number, label }: StatCounterProps) {
     frameId = requestAnimationFrame(step)
 
     return () => cancelAnimationFrame(frameId)
-  }, [isInView, number])
+  }, [isInView, number, reduced])
 
   return (
     <div ref={ref} className="text-center">

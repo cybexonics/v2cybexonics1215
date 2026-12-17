@@ -3,16 +3,16 @@ import type { Metadata } from "next"
 import ServicesClient from "@/components/pages/services-client"
 
 export const metadata: Metadata = {
-  title: "IT Services — Web Dev, Mobile Apps, SEO, AI & SaaS | Cybexonics Pune",
+  title: "IT Services for Web, Apps, SEO and AI",
   description:
-    "Cybexonics offers custom website development, mobile apps, SaaS platforms, UI/UX design, SEO & AI solutions. Serving businesses across Pune, Maharashtra & the UK.",
+    "IT services for businesses in Pune, Maharashtra and the UK include web development, mobile apps, SaaS, UI/UX, SEO and AI. Explore our services.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "IT Services — Web Dev, Mobile Apps, SEO, AI & SaaS | Cybexonics Pune",
+    title: "IT Services for Web, Apps, SEO and AI",
     description:
-      "Cybexonics offers custom website development, mobile apps, SaaS platforms, UI/UX design, SEO & AI solutions. Serving businesses across Pune, Maharashtra & the UK.",
+      "IT services for businesses in Pune, Maharashtra and the UK include web development, mobile apps, SaaS, UI/UX, SEO and AI. Explore our services.",
     url: "/services",
     type: "website",
     images: [
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IT Services — Web Dev, Mobile Apps, SEO, AI & SaaS | Cybexonics Pune",
+    title: "IT Services for Web, Apps, SEO and AI",
     description:
-      "Cybexonics offers custom website development, mobile apps, SaaS platforms, UI/UX design, SEO & AI solutions. Serving businesses across Pune, Maharashtra & the UK.",
+      "IT services for businesses in Pune, Maharashtra and the UK include web development, mobile apps, SaaS, UI/UX, SEO and AI. Explore our services.",
     images: ["/og-image.jpg"],
   },
 }

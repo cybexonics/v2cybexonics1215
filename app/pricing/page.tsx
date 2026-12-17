@@ -2,16 +2,16 @@ import type { Metadata } from "next"
 import PricingClient from "@/components/pages/pricing-client"
 
 export const metadata: Metadata = {
-  title: "Pricing & Plans — Websites, Mobile Apps & Cybexonics 360°",
+  title: "Website and Mobile App Pricing in India",
   description:
-    "Transparent INR pricing for Website Development starting at ₹9,999 (Essential, Professional, Advanced), Android & iOS Mobile Apps, and Cybexonics 360° digital business solutions.",
+    "Website development starts at ₹9,999. Compare three website packages, Android and iOS app pricing and Cybexonics 360° solutions for your business.",
   alternates: {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Pricing & Plans — Websites, Mobile Apps & Cybexonics 360°",
+    title: "Website and Mobile App Pricing in India",
     description:
-      "Transparent INR pricing for Website Development starting at ₹9,999 (Essential, Professional, Advanced), Android & iOS Mobile Apps, and Cybexonics 360° digital business solutions.",
+      "Website development starts at ₹9,999. Compare three website packages, Android and iOS app pricing and Cybexonics 360° solutions for your business.",
     url: "/pricing",
     type: "website",
     images: [
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pricing & Plans — Websites, Mobile Apps & Cybexonics 360°",
+    title: "Website and Mobile App Pricing in India",
     description:
-      "Transparent INR pricing for Website Development starting at ₹9,999 (Essential, Professional, Advanced), Android & iOS Mobile Apps, and Cybexonics 360° digital business solutions.",
+      "Website development starts at ₹9,999. Compare three website packages, Android and iOS app pricing and Cybexonics 360° solutions for your business.",
     images: ["/og-image.jpg"],
   },
 }

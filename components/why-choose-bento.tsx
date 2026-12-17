@@ -1,5 +1,6 @@
 "use client"
 
+import { currentClocks } from "@/lib/clocks"
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView, useReducedMotion } from "framer-motion"
 import { ArrowUpRight, Search, Sun, Moon, Sparkles } from "lucide-react"
@@ -50,7 +51,7 @@ function CountUpStat({
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-20px" })
   // Match the server on first render. The effect skips animation for reduced motion.
-  const [current, setCurrent] = useState(0)
+  const [current, setCurrent] = useState(target)
 
   useEffect(() => {
     if (shouldReduceMotion) {
@@ -187,60 +188,14 @@ function SpeedProgressRing({
 // MAIN COMPONENT
 // ==========================================
 
-export default function WhyChooseBento() {
+export default function WhyChooseBento({ initialClocks }: { initialClocks: ReturnType<typeof currentClocks> }) {
   const shouldReduceMotion = useReducedMotion()
 
   // Track live times for UK & India without SSR hydration mismatch
-  const [mounted, setMounted] = useState(false)
-  const [timeData, setTimeData] = useState({
-    ukTime: "12:00:00",
-    ukHour: 12,
-    indiaTime: "17:30:00",
-    indiaHour: 17,
-  })
-
+  const [timeData, setTimeData] = useState(initialClocks)
   useEffect(() => {
-    const updateTimes = () => {
-      const now = new Date()
-
-      const ukFormatter = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/London",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      })
-
-      const ukHourFormatter = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/London",
-        hour: "numeric",
-        hour12: false,
-      })
-
-      const indiaFormatter = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      })
-
-      const indiaHourFormatter = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Kolkata",
-        hour: "numeric",
-        hour12: false,
-      })
-
-      setTimeData({
-        ukTime: ukFormatter.format(now),
-        ukHour: parseInt(ukHourFormatter.format(now), 10),
-        indiaTime: indiaFormatter.format(now),
-        indiaHour: parseInt(indiaHourFormatter.format(now), 10),
-      })
-    }
-
+    const updateTimes = () => setTimeData(currentClocks())
     updateTimes()
-    setMounted(true)
 
     const timer = setInterval(updateTimes, 1000)
     return () => clearInterval(timer)
@@ -428,7 +383,7 @@ export default function WhyChooseBento() {
                   </span>
                 </div>
                 <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
-                  {mounted ? timeData.ukTime : "--:--:--"}
+                  {timeData.ukTime}
                 </div>
               </div>
 
@@ -449,7 +404,7 @@ export default function WhyChooseBento() {
                   </span>
                 </div>
                 <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
-                  {mounted ? timeData.indiaTime : "--:--:--"}
+                  {timeData.indiaTime}
                 </div>
               </div>
             </div>

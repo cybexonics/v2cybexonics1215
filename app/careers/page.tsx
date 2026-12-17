@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import CareersClient from "@/components/pages/careers-client"
 
 export const metadata: Metadata = {
-  title: "Careers at Cybexonics — Join Our IT Team in Baramati, Pune",
+  title: "IT Careers in Baramati and Pune, India",
   description:
     "Looking for web development, design or marketing internships & jobs? Join Cybexonics — a fast-growing IT company in Baramati, Pune. Apply now.",
   alternates: {
     canonical: "/careers",
   },
   openGraph: {
-    title: "Careers at Cybexonics — Join Our IT Team in Baramati, Pune",
+    title: "IT Careers in Baramati and Pune, India",
     description:
       "Looking for web development, design or marketing internships & jobs? Join Cybexonics — a fast-growing IT company in Baramati, Pune. Apply now.",
     url: "/careers",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Careers at Cybexonics — Join Our IT Team in Baramati, Pune",
+    title: "IT Careers in Baramati and Pune, India",
     description:
       "Looking for web development, design or marketing internships & jobs? Join Cybexonics — a fast-growing IT company in Baramati, Pune. Apply now.",
     images: ["/og-image.jpg"],

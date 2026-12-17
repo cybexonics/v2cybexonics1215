@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import ContactClient from "@/components/pages/contact-client"
 
 export const metadata: Metadata = {
-  title: "Contact Cybexonics — Web Development Company Pune, Baramati",
+  title: "Contact Our IT Team in Baramati, Pune",
   description:
     "Get in touch with Cybexonics IT Consultants. Office in Baramati, Pune. Call +91 9604902393 or email us for a free project consultation.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Cybexonics — Web Development Company Pune, Baramati",
+    title: "Contact Our IT Team in Baramati, Pune",
     description:
       "Get in touch with Cybexonics IT Consultants. Office in Baramati, Pune. Call +91 9604902393 or email us for a free project consultation.",
     url: "/contact",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Cybexonics — Web Development Company Pune, Baramati",
+    title: "Contact Our IT Team in Baramati, Pune",
     description:
       "Get in touch with Cybexonics IT Consultants. Office in Baramati, Pune. Call +91 9604902393 or email us for a free project consultation.",
     images: ["/og-image.jpg"],

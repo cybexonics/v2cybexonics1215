@@ -97,7 +97,7 @@ const breadcrumbSchema = {
   ],
 }
 
-export default function HomeClient() {
+export default function HomeClient({ initialClocks }: { initialClocks: ReturnType<typeof import("@/lib/clocks").currentClocks> }) {
   const [spotlightPos, setSpotlightPos] = useState({ x: 0, y: 0 })
   const [isBtnHovered, setIsBtnHovered] = useState(false)
   const [selectedAppPlan, setSelectedAppPlan] = useState<PricingPackageLabel>(
@@ -300,7 +300,7 @@ export default function HomeClient() {
       <ServicesGrid />
 
       {/* Why Choose CYBEXONICS Bento Grid Section */}
-      <WhyChooseBento />
+      <WhyChooseBento initialClocks={initialClocks} />
 
       {/* Pricing Section */}
       <section className="relative w-full py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-[var(--section-grey)] transition-colors duration-300">

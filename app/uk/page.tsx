@@ -6,7 +6,7 @@ import { services } from "@/lib/uk-services"
 import { UK, meta } from "./shared"
 
 const slug = ""
-export const metadata = meta(slug, "App, Software, Web & SEO Services for UK Businesses",
+export const metadata = meta(slug, "UK App, Software, Web and SEO Services",
   "Discuss a mobile app, bespoke system, website or search problem with our team in India. Choose a starting point and request a personalised quotation.")
 
 export default function Page() {

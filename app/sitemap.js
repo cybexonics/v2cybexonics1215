@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/seo"
 import { services } from "@/lib/uk-services"
 import { studies, records, lastChange } from "@/content/case-studies"
 import { getAllPosts } from "@/lib/blog"
@@ -14,7 +15,7 @@ export default function sitemap() {
         priority: 0.7,
     }))
 
-    const urls = [{
+    const urls = [{ url: SITE_URL + "/privacy-policy" }, {
             url: "https://www.cybexonics.com",
             changeFrequency: "daily",
             priority: 1,

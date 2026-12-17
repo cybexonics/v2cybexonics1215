@@ -84,7 +84,7 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://www.instagram.com/cybexonics.it_consultants?igsh=cDNwN3ByNm8wY2l2"
+                href="https://www.instagram.com/cybexonics.it_consultants"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white rounded-full p-3 bg-transparent transition-colors duration-200 inline-flex items-center justify-center"
@@ -92,7 +92,7 @@ export default function Footer() {
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="https://www.linkedin.com/in/aayush-panchal-4111a7264?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app "
+                href="https://www.linkedin.com/in/aayush-panchal-4111a7264"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white rounded-full p-3 bg-transparent transition-colors duration-200 inline-flex items-center justify-center"

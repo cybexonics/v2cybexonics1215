@@ -1,6 +1,8 @@
 export const metadata = {
   title: 'Privacy Policy',
   description: 'Privacy policy for Cybexonics IT Consultants Pvt. Ltd. and its apps and products.',
+  robots: { index: true, follow: true },
+  openGraph: { url: '/privacy-policy' },
   alternates: {
     canonical: '/privacy-policy',
   },
