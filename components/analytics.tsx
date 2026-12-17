@@ -29,8 +29,8 @@ export default function Analytics() {
       Allow Google Analytics cookies to measure visits and interactions? Change your choice at{" "}
       <a className="underline" href="/privacy-policy">Privacy Policy</a>.
       <div className="mt-3 flex gap-3">
-        <button className="rounded border px-3 py-1" aria-pressed={choice === "yes"} onClick={() => chooseAnalytics(true)}>Allow</button>
-        <button className="rounded border px-3 py-1" aria-pressed={choice === "no"} onClick={() => chooseAnalytics(false)}>Decline</button>
+        <button className="min-h-11 min-w-11 rounded border px-3 py-1" aria-pressed={choice === "yes"} onClick={() => chooseAnalytics(true)}>Allow</button>
+        <button className="min-h-11 min-w-11 rounded border px-3 py-1" aria-pressed={choice === "no"} onClick={() => chooseAnalytics(false)}>Decline</button>
       </div>
     </aside>
   )

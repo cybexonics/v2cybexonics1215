@@ -87,6 +87,7 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
   return (
     <div className="min-h-screen bg-[var(--section-white)] transition-colors duration-300">
       <Navigation />
+      <main id="main" tabIndex={-1}>
       <SchemaMarkup schema={breadcrumbSchema} />
 
       {/* Hero Section */}
@@ -206,7 +207,7 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
                 size="lg"
                 variant="outline"
                 asChild
-                className="w-[262px] border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-lg bg-transparent group"
+                className="w-[262px] border-red-500 text-brand-readable hover:bg-red-600 hover:text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-lg bg-transparent group"
               >
                 <Link href="/portfolio">
                   Explore Our Work
@@ -332,6 +333,7 @@ export default function HomeClient({ initialClocks, featured }: { featured: Reac
         </div>
       </section>
 
+      </main>
       <Footer />
 
       <PricingModal

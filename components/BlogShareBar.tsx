@@ -150,7 +150,7 @@ export default function BlogShareBar({
             </>
           ) : (
             <>
-              <Share2 className="w-3.5 h-3.5 text-gray-500 group-hover:text-red-500" />
+              <Share2 className="w-3.5 h-3.5 text-gray-500 group-hover:text-brand-readable" />
               <span>Share</span>
             </>
           )}
@@ -170,7 +170,7 @@ export default function BlogShareBar({
     return (
       <div className={`flex flex-wrap items-center gap-2 pt-3 ${className}`}>
         <span className="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-1.5 mr-1">
-          <Share2 className="w-3.5 h-3.5 text-red-500" />
+          <Share2 className="w-3.5 h-3.5 text-brand-readable" />
           Share:
         </span>
 
@@ -199,7 +199,7 @@ export default function BlogShareBar({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 transition-colors duration-150 active:scale-95 shadow-2xs"
+            className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-brand-readable transition-colors duration-150 active:scale-95 shadow-2xs"
             title="Share via device"
           >
             <Share2 className="w-3 h-3 text-red-600" />
@@ -269,7 +269,7 @@ export default function BlogShareBar({
                 onClick={handleNativeShare}
                 className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors text-left"
               >
-                <Share2 className="w-4 h-4 text-red-500" />
+                <Share2 className="w-4 h-4 text-brand-readable" />
                 <span>Device Share...</span>
               </button>
             )}
@@ -362,7 +362,7 @@ export default function BlogShareBar({
             <button
               type="button"
               onClick={handleNativeShare}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-red-500 hover:bg-red-600 text-white transition-all duration-200 shadow-xs active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-brand-readable hover:bg-red-700 text-white transition-all duration-200 shadow-xs active:scale-95"
             >
               <Share2 className="w-4 h-4" />
               <span>Share</span>

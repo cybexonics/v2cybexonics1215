@@ -61,7 +61,7 @@ export default function SpaCaseStudy() {
   return (
     <div className="bg-white text-gray-900">
       <Navigation />
-      <main>
+      <main id="main" tabIndex={-1}>
         <SchemaMarkup schema={schema} />
         <article>
           <header className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-32 lg:grid-cols-[5fr_6fr] lg:pt-40">

@@ -47,7 +47,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-gray-900 text-white [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center">
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
@@ -84,20 +84,22 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a
+                aria-label="Cybexonics on Instagram"
                 href="https://www.instagram.com/cybexonics.it_consultants"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white rounded-full p-3 bg-transparent transition-colors duration-200 inline-flex items-center justify-center"
               >
-                <Instagram className="h-5 w-5" />
+                <Instagram aria-hidden="true" className="h-5 w-5" />
               </a>
               <a
+                aria-label="Aayush Panchal on LinkedIn"
                 href="https://www.linkedin.com/in/aayush-panchal-4111a7264"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white rounded-full p-3 bg-transparent transition-colors duration-200 inline-flex items-center justify-center"
               >
-                <LinkedinIcon className="h-5 w-5" />
+                <LinkedinIcon aria-hidden="true" className="h-5 w-5" />
               </a>
             </div>
           </motion.div>
@@ -110,7 +112,7 @@ export default function Footer() {
             viewport={{ once: true }}
           >
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <ul className="space-y-0">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} data-study={link.href === "/case-studies" ? "collection" : undefined} className="text-gray-300 hover:text-red-500 transition-colors duration-200">
@@ -129,7 +131,7 @@ export default function Footer() {
             viewport={{ once: true }}
           >
             <h4 className="text-lg font-semibold mb-4">Services</h4>
-            <ul className="space-y-2">
+            <ul className="space-y-0">
               {services.map((service) => (
                 <li key={service.name}>
                   <Link href={service.href} className="text-gray-300 hover:text-red-500 transition-colors duration-200">
@@ -148,7 +150,7 @@ export default function Footer() {
             viewport={{ once: true }}
           >
             <h4 className="text-lg font-semibold mb-4">Baramati</h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0 text-sm">
               {baramatiLinks.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -172,7 +174,7 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
             <div className="space-y-4">
               <div className="flex items-start">
-                <MapPin className="h-5 w-5 text-red-500 mr-3 mt-1 flex-shrink-0" />
+                <MapPin aria-hidden="true" className="h-5 w-5 text-red-500 mr-3 mt-1 flex-shrink-0" />
                 <div>
                   <p className="text-gray-300 text-sm">
                     Office No. 4, 1st Floor, The
@@ -184,7 +186,7 @@ export default function Footer() {
                 </div>
               </div>
               <div className="flex items-center">
-                <Phone className="h-5 w-5 text-red-500 mr-3 flex-shrink-0" />
+                <Phone aria-hidden="true" className="h-5 w-5 text-red-500 mr-3 flex-shrink-0" />
                 <a
                   href="tel:+919604902393"
                   className="text-gray-300 text-sm hover:text-red-500 transition-colors duration-200"
@@ -194,7 +196,7 @@ export default function Footer() {
               </div>
               <div className="flex flex-col gap-2">
                 <div className="flex items-center">
-                  <Mail className="h-5 w-5 text-red-500 mr-3 flex-shrink-0" />
+                  <Mail aria-hidden="true" className="h-5 w-5 text-red-500 mr-3 flex-shrink-0" />
                   <a
                     href="mailto:cybexonicsitconsultants@gmail.com"
                     className="text-gray-300 text-sm hover:text-red-500 transition-colors duration-200 break-all"
@@ -203,7 +205,7 @@ export default function Footer() {
                   </a>
                 </div>
                 <div className="flex items-center">
-                  <Mail className="h-5 w-5 text-red-500 mr-3 flex-shrink-0" />
+                  <Mail aria-hidden="true" className="h-5 w-5 text-red-500 mr-3 flex-shrink-0" />
                   <a
                     href="mailto:aayush@cybexonics.com"
                     className="text-gray-300 text-sm hover:text-red-500 transition-colors duration-200 break-all"

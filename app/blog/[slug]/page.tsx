@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: Props) {
         </tr>
       ),
       th: ({ children, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-        <th className="px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-200 border-b border-gray-700" {...props}>
+        <th className="px-4 py-3.5 text-xs font-semibold uppercase tracking-wider bg-[#0B132B] text-slate-200 border-b border-gray-700" {...props}>
           {children}
         </th>
       ),
@@ -189,6 +189,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="min-h-screen bg-white">
       <SchemaMarkup schema={pageSchemas} />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       {/* Hero */}
       <section className="pt-20 pb-12 px-4 bg-gradient-to-br from-gray-50 to-white">
@@ -196,9 +197,9 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-gray-400 mb-6">
-            <Link href="/" className="hover:text-red-500">Home</Link>
+            <Link href="/" className="hover:text-brand-readable">Home</Link>
             <span>→</span>
-            <Link href="/blog" className="hover:text-red-500">Blog</Link>
+            <Link href="/blog" className="hover:text-brand-readable">Blog</Link>
             <span>→</span>
             <span className="text-gray-600 line-clamp-1">{post.title}</span>
           </div>
@@ -208,7 +209,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs px-3 py-1 bg-red-50 text-red-600 rounded-full font-medium"
+                className="text-xs px-3 py-1 bg-red-50 text-brand-readable rounded-full font-medium"
               >
                 {tag}
               </span>
@@ -247,7 +248,7 @@ export default async function BlogPostPage({ params }: Props) {
             prose-h1:text-4xl prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
             prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
             prose-p:text-gray-600 prose-p:leading-relaxed prose-p:mb-4
-            prose-a:text-red-500 prose-a:no-underline hover:prose-a:text-red-600
+            prose-a:text-brand-readable prose-a:no-underline hover:prose-a:text-red-600
             prose-strong:text-gray-900
             prose-ul:text-gray-600 prose-li:mb-1
             prose-table:border prose-table:border-gray-200
@@ -286,11 +287,11 @@ export default async function BlogPostPage({ params }: Props) {
                   href={`/blog/${related.slug}`}
                   className="group block bg-white border border-gray-100 rounded-xl p-5 hover:shadow-md transition-all duration-200"
                 >
-                  <div className="text-xs text-red-500 font-medium mb-2">{related.readTime}</div>
-                  <h3 className="font-bold text-gray-900 group-hover:text-red-500 transition-colors duration-200 leading-snug">
+                  <div className="text-xs text-brand-readable font-medium mb-2">{related.readTime}</div>
+                  <h3 className="font-bold text-gray-900 group-hover:text-brand-readable transition-colors duration-200 leading-snug">
                     {related.title}
                   </h3>
-                  <div className="mt-3 text-sm text-red-500 font-medium">
+                  <div className="mt-3 text-sm text-brand-readable font-medium">
                     Read Article →
                   </div>
                 </Link>
@@ -312,7 +313,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={study ? "/contact" : "/india#quote"}
-              className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-semibold transition-all duration-200"
+              className="bg-brand-readable hover:bg-red-700 text-white px-8 py-4 rounded-full font-semibold transition-all duration-200"
             >
               Get Free Quote — India
             </Link>
@@ -334,6 +335,7 @@ export default async function BlogPostPage({ params }: Props) {
         variant="floating"
       />
 
+      </main>
       <Footer />
     </div>
   )

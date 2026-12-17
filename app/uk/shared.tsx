@@ -55,7 +55,7 @@ export function UK({ slug, heading, intro, action, children, questions }: {
   return <>
     <Navigation />
     <SchemaMarkup schema={questions ? [...schema, faqSchema(questions)] : schema} />
-    <main className="bg-white text-slate-700 [&_:focus-visible]:outline [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-blue-500">
+    <main id="main" tabIndex={-1} className="bg-white text-slate-700 [&_:focus-visible]:outline [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-blue-500">
       <header className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-5 pb-16 pt-32 text-white">
         <div className="mx-auto max-w-5xl">
           <nav aria-label="Breadcrumb" className="mb-9 flex flex-wrap gap-3 text-sm">

@@ -139,6 +139,7 @@ export default function ContactClient() {
         ]}
       />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 bg-gradient-to-br from-gray-50 to-white dark:from-[#0B0B0C] dark:to-[#0B0B0C]">
@@ -202,10 +203,10 @@ export default function ContactClient() {
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
+                      <label htmlFor="contact-plan" className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
                         Interested Package / Service
                       </label>
-                      <select
+                      <select id="contact-plan"
                         value={formData.selectedPlan}
                         onChange={(e) => {
                           const nextPlan = e.target.value
@@ -230,10 +231,10 @@ export default function ContactClient() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
+                      <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
                         Full Name *
                       </label>
-                      <Input
+                      <Input id="contact-name"
                         required
                         value={formData.name}
                         onChange={(e) => handleChange("name", e.target.value)}
@@ -244,10 +245,10 @@ export default function ContactClient() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
                           Email *
                         </label>
-                        <Input
+                        <Input id="contact-email"
                           type="email"
                           required
                           value={formData.email}
@@ -258,10 +259,10 @@ export default function ContactClient() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
+                        <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
                           Phone Number
                         </label>
-                        <Input
+                        <Input id="contact-phone"
                           type="tel"
                           value={formData.phone}
                           onChange={(e) => handleChange("phone", e.target.value)}
@@ -272,10 +273,10 @@ export default function ContactClient() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
+                      <label htmlFor="contact-subject" className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
                         Subject *
                       </label>
-                      <Input
+                      <Input id="contact-subject"
                         required
                         value={formData.subject}
                         onChange={(e) => handleChange("subject", e.target.value)}
@@ -285,10 +286,10 @@ export default function ContactClient() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 dark:text-neutral-300 mb-2">
                         Message *
                       </label>
-                      <Textarea
+                      <Textarea id="contact-message"
                         required
                         value={formData.message}
                         onChange={(e) => handleChange("message", e.target.value)}
@@ -443,6 +444,7 @@ export default function ContactClient() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   )

@@ -7,7 +7,7 @@ export const metadata = buildMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-16">
+    <main id="main" tabIndex={-1} className="max-w-3xl mx-auto px-6 py-16">
       <SchemaMarkup schema={{
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [

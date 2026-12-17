@@ -210,6 +210,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
         ]}
       />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       <section className="relative overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(239,68,68,0.16),_transparent_42%)]" />
@@ -473,7 +474,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 [&_input]:text-foreground [&_textarea]:text-foreground">
                 {submissionError && (
                   <div className="rounded-3xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-100">
                     {submissionError}
@@ -575,6 +576,7 @@ export default function IndiaClient({ children }: { children: React.ReactNode })
       </section>
 
       {children}
+      </main>
       <Footer />
     </div>
   )

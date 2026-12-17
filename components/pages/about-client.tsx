@@ -55,6 +55,7 @@ export default function AboutClient() {
         ]}
       />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 bg-gradient-to-br from-gray-50 to-white">
@@ -211,6 +212,7 @@ export default function AboutClient() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   )

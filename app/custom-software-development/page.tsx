@@ -81,7 +81,7 @@ export default function CustomSoftwarePage() {
     <div className="bg-white text-gray-950 dark:bg-neutral-950 dark:text-white">
       <Navigation />
       <SchemaMarkup schema={[...schema, faqSchema(questions)]} />
-      <main className={styles.page}>
+      <main id="main" tabIndex={-1} className={styles.page}>
         <header className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:py-36">
           <div>
             <p className={styles.label}>Custom software development</p>

@@ -14,6 +14,7 @@ const config: Config = {
   theme: {
   	extend: {
   		colors: {
+        "brand-readable": "#d62222",
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

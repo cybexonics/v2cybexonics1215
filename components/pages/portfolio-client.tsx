@@ -183,6 +183,7 @@ export default function PortfolioClient({ children }: { children?: React.ReactNo
         ]}
       />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 bg-gradient-to-br from-gray-50 to-white">
@@ -426,6 +427,7 @@ export default function PortfolioClient({ children }: { children?: React.ReactNo
       </section>
 
       {children}
+      </main>
       <Footer />
     </div>
   )

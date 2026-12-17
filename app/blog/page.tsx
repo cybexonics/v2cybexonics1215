@@ -28,6 +28,7 @@ export default function BlogPage() {
     <div className="min-h-screen bg-white">
       <SchemaMarkup schema={[breadcrumbSchema]} />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       {/* Hero */}
       <section className="pt-20 pb-16 px-4 bg-gradient-to-br from-gray-50 to-white">
@@ -129,6 +130,7 @@ export default function BlogPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   )

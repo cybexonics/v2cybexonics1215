@@ -772,7 +772,7 @@ export default function LocalServicePage({
 
       <Navigation />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* 1 & 2. Breadcrumbs + Hero + Answer Block */}
         <section className="pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[var(--section-white)]">
           <div className="max-w-6xl mx-auto">

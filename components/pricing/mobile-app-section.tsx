@@ -266,22 +266,15 @@ export default function MobileAppSection({
             return (
               <div
                 key={option.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedPlatform(option)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault()
-                    setSelectedPlatform(option)
-                  }
-                }}
-                aria-pressed={isSelected}
-                className={`group cursor-pointer rounded-[24px] p-6 sm:p-7 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 ${
+                className={`relative group cursor-pointer rounded-[24px] p-6 sm:p-7 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 ${
                   isSelected
                     ? "bg-white dark:bg-[#141417] ring-2 ring-red-600/85 shadow-[0_12px_32px_-12px_rgba(220,38,38,0.2)]"
                     : "bg-[#F5F5F7] dark:bg-[#141417]/70 ring-1 ring-black/[0.06] dark:ring-white/[0.08] hover:bg-white dark:hover:bg-[#141417]"
                 }`}
               >
+                <button type="button" className="absolute inset-0 rounded-[24px]"
+                  aria-label={option.title} aria-pressed={isSelected}
+                  onClick={() => setSelectedPlatform(option)} />
                 <div className="flex items-center justify-between gap-3 mb-5">
                   <div className="inline-flex items-center gap-2 text-[#1D1D1F] dark:text-white">
                     {(option.platform === "android" ||
@@ -304,7 +297,8 @@ export default function MobileAppSection({
                       setSelectedPlatform(option)
                       onSelectPackage(option.packageLabel)
                     }}
-                    className="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline underline-offset-4 whitespace-nowrap"
+                    aria-label={"Select " + option.title}
+                    className="relative min-h-11 min-w-11 -my-0.5 text-xs font-semibold text-brand-readable dark:text-red-400 hover:underline underline-offset-4 whitespace-nowrap"
                   >
                     Select
                   </button>

@@ -167,7 +167,7 @@ export default function Navigation() {
               <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0">
                 <Image
                   src="/images/logo_1080.webp"
-                  alt="Cybexonics logo"
+                  alt=""
                   width={32}
                   height={32}
                   className="w-full h-full object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
@@ -325,7 +325,7 @@ export default function Navigation() {
                                 }`}
                               >
                                 <span>{subItem.name}</span>
-                                <ArrowUpRight className="w-3 h-3 text-neutral-400 group-hover:text-neutral-800 opacity-0 group-hover:opacity-100 transition-all duration-150 -translate-x-1 group-hover:translate-x-0" />
+                                <ArrowUpRight aria-hidden="true" className="w-3 h-3 text-neutral-400 group-hover:text-neutral-800 opacity-0 group-hover:opacity-100 transition-all duration-150 -translate-x-1 group-hover:translate-x-0" />
                               </Link>
                             )
                           })}
@@ -476,7 +476,7 @@ export default function Navigation() {
                                 }`}
                               >
                                 <span>{subItem.name}</span>
-                                <ArrowUpRight className="w-3 h-3 text-neutral-400 group-hover:text-neutral-800 opacity-0 group-hover:opacity-100 transition-all duration-150 -translate-x-1 group-hover:translate-x-0" />
+                                <ArrowUpRight aria-hidden="true" className="w-3 h-3 text-neutral-400 group-hover:text-neutral-800 opacity-0 group-hover:opacity-100 transition-all duration-150 -translate-x-1 group-hover:translate-x-0" />
                               </Link>
                             )
                           })}
@@ -559,14 +559,14 @@ export default function Navigation() {
                 className="group relative inline-flex items-center gap-1.5 px-4 py-1.5 text-[12px] font-medium tracking-tight text-white bg-neutral-900 hover:bg-neutral-800 rounded-full transition-all duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.15)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95"
               >
                 <span>Get a Quote</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-white transition-colors" />
+                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-neutral-300 group-hover:text-white transition-colors" />
               </a>
             </div>
 
             {/* Mobile Menu Toggle Button */}
             <button
               type="button"
-              className="lg:hidden p-1.5 text-neutral-700 hover:text-neutral-950 rounded-full hover:bg-black/5 transition-colors"
+              className="lg:hidden min-h-11 min-w-11 grid place-items-center text-neutral-700 hover:text-neutral-950 rounded-full hover:bg-black/5 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               ref={mobileToggle}
               aria-label="Toggle Navigation Menu"
@@ -574,9 +574,9 @@ export default function Navigation() {
               aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
             >
               {isMobileMenuOpen ? (
-                <X className="h-5 w-5" />
+                <X aria-hidden="true" className="h-5 w-5" />
               ) : (
-                <Menu className="h-5 w-5" />
+                <Menu aria-hidden="true" className="h-5 w-5" />
               )}
             </button>
           </div>
@@ -592,7 +592,7 @@ export default function Navigation() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-3 sm:inset-x-6 top-16 sm:top-18 z-40 max-w-6xl mx-auto bg-white/95 backdrop-blur-2xl rounded-3xl border border-neutral-200/90 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] lg:hidden max-h-[calc(100vh-5rem)] overflow-y-auto"
+            className="[&_a]:min-h-11 [&_button]:min-h-11 fixed inset-x-3 sm:inset-x-6 top-16 sm:top-18 z-40 max-w-6xl mx-auto bg-white/95 backdrop-blur-2xl rounded-3xl border border-neutral-200/90 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] lg:hidden max-h-[calc(100vh-5rem)] overflow-y-auto"
           >
             <div className="px-6 py-5 space-y-1">
               {/* Home */}
@@ -666,7 +666,7 @@ export default function Navigation() {
                             }`}
                           >
                             <span>{subItem.name}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+                            <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-neutral-400" />
                           </Link>
                         )
                       })}
@@ -746,7 +746,7 @@ export default function Navigation() {
                             }`}
                           >
                             <span>{subItem.name}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+                            <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-neutral-400" />
                           </Link>
                         )
                       })}
@@ -796,7 +796,7 @@ export default function Navigation() {
                   className="flex items-center justify-center gap-2 w-full py-2.5 px-4 text-[13px] font-medium text-white bg-neutral-900 hover:bg-neutral-800 rounded-full transition-all duration-200 shadow-sm"
                 >
                   <span>Get a Quote via WhatsApp</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-300" />
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-neutral-300" />
                 </a>
               </div>
             </div>

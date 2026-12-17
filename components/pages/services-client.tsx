@@ -34,6 +34,7 @@ export default function ServicesClient({ children }: { children?: React.ReactNod
     <div className="min-h-screen bg-white">
       <SchemaMarkup schema={[servicesSchema, breadcrumbSchema]} />
       <Navigation />
+      <main id="main" tabIndex={-1}>
 
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 bg-gradient-to-br from-gray-50 to-white">
@@ -62,6 +63,7 @@ export default function ServicesClient({ children }: { children?: React.ReactNod
       <ServicesGrid showCaseStudy />
 
       {children}
+      </main>
       <Footer />
     </div>
   )

@@ -129,7 +129,7 @@ const TrustedBySection = () => {
           />
 
           {/* Hover indicator */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-gray-400 font-medium">
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-[#696e78] dark:text-gray-400 font-medium">
             {isHovered ? 'Scrolling paused' : 'Hover to pause'}
           </div>
         </div>

@@ -34,7 +34,7 @@ export default function CaseStudies() {
   return <>
     <Navigation />
     <SchemaMarkup schema={schema} />
-    <main className="bg-white text-slate-950">
+    <main id="main" tabIndex={-1} className="bg-white text-slate-950">
       <header className="border-b border-red-100 bg-gradient-to-br from-white via-red-50 to-white px-5 pb-12 pt-32 sm:pt-40">
         <div className="mx-auto max-w-6xl">
           <p className="border-l-4 border-red-600 pl-4 text-sm font-bold uppercase tracking-widest text-red-700">Cybexonics</p>

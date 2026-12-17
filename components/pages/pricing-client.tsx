@@ -88,7 +88,7 @@ export default function PricingClient() {
       />
       <Navigation />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* SECTION 1 — PRICING PAGE HERO */}
         <section className="relative pt-16 pb-16 md:pt-24 md:pb-20 px-4 sm:px-6 lg:px-8 bg-[var(--section-white)] transition-colors duration-300">
           <div className="max-w-4xl mx-auto text-center">
