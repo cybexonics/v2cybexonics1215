@@ -10,7 +10,7 @@ export default function sitemap() {
     const reserved = new Set(records.map(s => s.href))
     const blogUrls = posts.filter(post => !reserved.has("/blog/" + post.slug)).map(post => ({
         url: site + "/blog/" + post.slug,
-        lastModified: Number.isFinite(Date.parse(post.date)) ? post.date : undefined,
+        lastModified: post.modified,
         changeFrequency: "monthly",
         priority: 0.7,
     }))

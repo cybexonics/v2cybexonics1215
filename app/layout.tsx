@@ -13,7 +13,9 @@ const inter = Inter({ subsets: ["latin"], display: "swap" })
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
+  legalName: "Cybexonics IT Consultants Pvt. Ltd.",
+  founder: { "@id": SITE + "/#founder" },
   "@id": `${SITE}/#organization`,
   name: "Cybexonics IT Consultants Pvt. Ltd.",
   alternateName: "Cybexonics",
@@ -34,6 +36,15 @@ const organizationSchema = {
   // Only list profiles that really exist. Add the LinkedIn company page,
   // Clutch and GoodFirms here once they are live.
   sameAs: ["https://www.instagram.com/cybexonics.it_consultants"],
+}
+
+const founderSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": SITE + "/#founder",
+  name: "Aayush Panchal",
+  jobTitle: "Founder",
+  worksFor: { "@id": SITE + "/#organization" },
 }
 
 const websiteSchema = {
@@ -96,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" suppressHydrationWarning>
       <body className={inter.className} suppressHydrationWarning>
         <Analytics />
-        <SchemaMarkup schema={[organizationSchema, websiteSchema]} />
+        <SchemaMarkup schema={[organizationSchema, founderSchema, websiteSchema]} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>

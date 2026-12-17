@@ -20,70 +20,6 @@ import SpaProjectCard from "@/components/spa-project-card"
 import ClientTestimonials from "@/components/client-testimonials"
 import StatCounter from "@/components/stat-counter"
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Cybexonics IT Consultants Pvt. Ltd.",
-  telephone: "+919604902393",
-  email: "cybexonicsitconsultants@gmail.com",
-  url: "https://www.cybexonics.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Baramati",
-    addressRegion: "Maharashtra",
-    postalCode: "413102",
-    addressCountry: "IN",
-  },
-  areaServed: ["Baramati", "Pune", "Maharashtra", "United Kingdom"],
-  serviceType: [
-    "Web Development",
-    "Mobile App Development",
-    "SaaS Development",
-    "SEO Services",
-    "UI/UX Design",
-    "AI & Machine Learning",
-  ],
-}
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How much does a website cost in Pune?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Website development starts at ₹9,999 for our Essential package, ₹14,999 for Professional websites, and ₹21,999 for Advanced custom websites. Contact Cybexonics for a tailored quote.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you build websites in Baramati?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, Cybexonics is based in Baramati and serves clients across Pune, Maharashtra, all of India and the UK.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take to build a website?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A standard website takes 7 days. Complex or premium websites take up to 15 to 21 days depending on features.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you provide SEO services in Pune?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, Cybexonics offers full SEO services including technical SEO, on-page optimization, schema markup and local SEO for businesses in Pune, Baramati and across Maharashtra.",
-      },
-    },
-  ],
-}
-
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -142,7 +78,7 @@ export default function HomeClient({ initialClocks }: { initialClocks: ReturnTyp
   return (
     <div className="min-h-screen bg-[var(--section-white)] transition-colors duration-300">
       <Navigation />
-      <SchemaMarkup schema={[localBusinessSchema, faqSchema, breadcrumbSchema]} />
+      <SchemaMarkup schema={breadcrumbSchema} />
 
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 bg-[var(--section-white)] relative overflow-hidden transition-colors duration-300">

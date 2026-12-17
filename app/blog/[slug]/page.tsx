@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     path: "/blog/" + post.slug, title, description, type: "article", image,
-    alt: study?.alt ?? post.title, publishedTime: post.date, modifiedTime: study?.modified,
+    alt: study?.alt ?? post.title, publishedTime: post.date, modifiedTime: post.modified,
   })
 }
 
@@ -101,23 +101,16 @@ export default async function BlogPostPage({ params }: Props) {
   const org = { "@id": "https://www.cybexonics.com/#organization" }
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.meta_description || post.description,
     datePublished: post.date,
-    dateModified: study?.modified,
+    dateModified: post.modified,
     inLanguage: "en-IN",
-    image: study && "https://www.cybexonics.com" + study.image,
+    image: "https://www.cybexonics.com" + (study?.image ?? "/og-image.jpg"),
     url: "https://www.cybexonics.com/blog/" + post.slug,
-    author: study ? org : {
-      "@type": "Organization",
-      name: post.author || "Cybexonics",
-    },
-    publisher: study ? org : {
-      "@type": "Organization",
-      name: "Cybexonics",
-      logo: "https://www.cybexonics.com/logo.png",
-    },
+    author: post.author.startsWith("Aayush Panchal") ? { "@id": "https://www.cybexonics.com/#founder" } : org,
+    publisher: org,
   }
 
   const breadcrumbSchema = {

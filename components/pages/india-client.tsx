@@ -195,6 +195,10 @@ export default function IndiaClient() {
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <SchemaMarkup
         schema={[
+          ...serviceCards.map(({ title }) => ({
+            "@context": "https://schema.org", "@type": "Service", name: title,
+            areaServed: "India", provider: { "@id": "https://www.cybexonics.com/#organization" },
+          })),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

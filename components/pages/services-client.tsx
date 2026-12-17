@@ -11,12 +11,12 @@ const servicesSchema = {
   "@type": "ItemList",
   name: "Cybexonics IT Services",
   itemListElement: [
-    { "@type": "Service", position: 1, name: "Website Development", provider: { "@type": "Organization", name: "Cybexonics" } },
-    { "@type": "Service", position: 2, name: "Mobile App Development", provider: { "@type": "Organization", name: "Cybexonics" } },
-    { "@type": "Service", position: 3, name: "SEO Services", provider: { "@type": "Organization", name: "Cybexonics" } },
-    { "@type": "Service", position: 4, name: "SaaS Development", provider: { "@type": "Organization", name: "Cybexonics" } },
-    { "@type": "Service", position: 5, name: "UI/UX Design", provider: { "@type": "Organization", name: "Cybexonics" } },
-    { "@type": "Service", position: 6, name: "AI & Machine Learning", provider: { "@type": "Organization", name: "Cybexonics" } },
+    { "@type": "Service", position: 1, name: "Website Development", provider: { "@id": "https://www.cybexonics.com/#organization" } },
+    { "@type": "Service", position: 2, name: "Mobile App Development", provider: { "@id": "https://www.cybexonics.com/#organization" } },
+    { "@type": "Service", position: 3, name: "SEO Services", provider: { "@id": "https://www.cybexonics.com/#organization" } },
+    { "@type": "Service", position: 4, name: "SaaS Development", provider: { "@id": "https://www.cybexonics.com/#organization" } },
+    { "@type": "Service", position: 5, name: "UI/UX Design", provider: { "@id": "https://www.cybexonics.com/#organization" } },
+    { "@type": "Service", position: 6, name: "AI & Machine Learning", provider: { "@id": "https://www.cybexonics.com/#organization" } },
   ],
 }
 

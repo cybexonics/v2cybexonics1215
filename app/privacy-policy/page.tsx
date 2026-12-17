@@ -1,4 +1,5 @@
-import { buildMetadata } from "@/lib/seo"
+import SchemaMarkup from "@/components/SchemaMarkup"
+import { buildMetadata, buildCanonical } from "@/lib/seo"
 export const metadata = buildMetadata({
   path: "/privacy-policy", title: "Privacy Policy",
   description: "Privacy policy for Cybexonics IT Consultants Pvt. Ltd. and its apps and products.",
@@ -7,6 +8,13 @@ export const metadata = buildMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 py-16">
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: buildCanonical("/") },
+          { "@type": "ListItem", position: 2, name: "Privacy Policy", item: buildCanonical("/privacy-policy") },
+        ],
+      }} />
       <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
       <p className="text-sm text-gray-500 mb-8">Last updated: July 15, 2026</p>
 

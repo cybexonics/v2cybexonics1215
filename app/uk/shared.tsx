@@ -1,3 +1,4 @@
+import { faqSchema } from "@/lib/faq-schema"
 import { buildMetadata } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -50,7 +51,7 @@ export function UK({ slug, heading, intro, action, children, questions }: {
   const href = service ? "/uk?service=" + slug + "#quote" : "#quote"
   return <>
     <Navigation />
-    <SchemaMarkup schema={schema} />
+    <SchemaMarkup schema={questions ? [...schema, faqSchema(questions)] : schema} />
     <main className="bg-white text-slate-700 [&_:focus-visible]:outline [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-blue-500">
       <header className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-5 pb-16 pt-32 text-white">
         <div className="mx-auto max-w-5xl">

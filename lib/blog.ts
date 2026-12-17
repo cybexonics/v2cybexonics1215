@@ -14,6 +14,7 @@ export type Post = {
   title: string
   description: string
   date: string
+  modified: string
   tags: string[]
   author: string
   readTime: string
@@ -40,11 +41,13 @@ export function getAllPosts(): Post[] {
       const fileContents = fs.readFileSync(fullPath, "utf8")
       const { data, content } = matter(fileContents)
 
+      if (data.draft || data.status === "draft" || data.private) return null
       return {
         slug,
         title: data.title || "",
         description: data.description || data.meta_description || "",
-        date: data.date || "2026-10-15",
+        date: data.date,
+        modified: data.modified || data.date,
         tags: data.tags || [],
         author: data.author || "Cybexonics Team",
         readTime: data.readTime || "5 min read",
@@ -55,6 +58,8 @@ export function getAllPosts(): Post[] {
         content,
       }
     })
+
+    .filter((post): post is NonNullable<typeof post> => post !== null)
 
   // Sort by date — newest first
   return posts.sort((a, b) =>
@@ -69,11 +74,13 @@ export function getPostBySlug(slug: string): Post | null {
     const fileContents = fs.readFileSync(fullPath, "utf8")
     const { data, content } = matter(fileContents)
 
+    if (data.draft || data.status === "draft" || data.private) return null
     return {
       slug,
       title: data.title || "",
       description: data.description || data.meta_description || "",
-      date: data.date || "2026-10-15",
+      date: data.date,
+      modified: data.modified || data.date,
       tags: data.tags || [],
       author: data.author || "Cybexonics Team",
       readTime: data.readTime || "5 min read",
