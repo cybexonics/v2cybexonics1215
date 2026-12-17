@@ -1,4 +1,4 @@
-import { SITE_URL as SITE } from "@/lib/seo"
+import { SITE_URL as SITE, isPreview } from "@/lib/seo"
 import Analytics from "@/components/analytics"
 import type React from "react"
 import type { Metadata } from "next"
@@ -56,6 +56,9 @@ const websiteSchema = {
   publisher: { "@id": `${SITE}/#organization` },
 }
 
+const google = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim()
+const bing = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim()
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
@@ -66,12 +69,16 @@ export const metadata: Metadata = {
     "Custom websites, mobile apps & SaaS platforms for Indian & UK businesses. Trusted IT consultants in Baramati, Pune.",
   authors: [{ name: "Cybexonics IT Consultants" }],
   creator: "Cybexonics IT Consultants",
+  verification: {
+    google: google || undefined,
+    other: bing ? { "msvalidate.01": bing } : undefined,
+  },
   robots: {
-    index: true,
-    follow: true,
+    index: !isPreview,
+    follow: !isPreview,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !isPreview,
+      follow: !isPreview,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,

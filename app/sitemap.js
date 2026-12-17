@@ -7,6 +7,9 @@ export default function sitemap() {
     const posts = getAllPosts()
 
     const site = SITE_URL
+    // All current static pages received their canonical metadata on this Git revision date.
+    // Set lastModified on an individual entry when its content next changes.
+    const metadataRevision = "2026-12-17"
     const reserved = new Set(records.map(s => s.href))
     const blogUrls = posts.filter(post => !reserved.has("/blog/" + post.slug)).map(post => ({
         url: site + "/blog/" + post.slug,
@@ -16,7 +19,7 @@ export default function sitemap() {
     }))
 
     const urls = [{ url: SITE_URL + "/privacy-policy" }, {
-            url: site + "",
+            url: site + "/",
             changeFrequency: "daily",
             priority: 1,
         },
@@ -94,6 +97,6 @@ export default function sitemap() {
     ]
     return Array.from(new Map(urls.map(entry => {
         const { canonical, languages } = buildAlternates(entry.url)
-        return [canonical, { ...entry, url: canonical, alternates: languages ? { languages } : undefined }]
+        return [canonical, { lastModified: metadataRevision, ...entry, url: canonical, alternates: languages ? { languages } : undefined }]
     })).values())
 }

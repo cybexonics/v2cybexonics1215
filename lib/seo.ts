@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 
+export const isPreview = !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+
 const configuredSite = new URL(process.env.SITE_URL || "https://www.cybexonics.com")
 if (!["cybexonics.com", "www.cybexonics.com"].includes(configuredSite.hostname)) {
   throw new Error("SITE_URL must use the Cybexonics domain")

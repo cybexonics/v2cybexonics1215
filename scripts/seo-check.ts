@@ -84,6 +84,15 @@ async function run() {
     const robots = await read("/robots.txt")
     check(!/https?:\/\/cybexonics\.com|http:\/\/www\.cybexonics\.com/i.test(xml + robots), "noncanonical host in sitemap or robots")
     check(robots.includes("Sitemap: " + site + "/sitemap.xml"), "missing sitemap declaration")
+    const images = await read("/image-sitemap.xml")
+    check(robots.includes(site + "/image-sitemap.xml"), "missing image sitemap declaration")
+    const imageUrls = [...images.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)]
+    check(imageUrls.length, "empty image sitemap")
+    for (const [, url] of imageUrls) {
+      const res = await fetch(base + new URL(url).pathname, { redirect: "manual" })
+      check(url.startsWith(site + "/") && res.status === 200 && res.headers.get("content-type")?.startsWith("image/"), "broken sitemap image " + url)
+      await res.body?.cancel()
+    }
     const routes = new Set<string>()
     for (const [block] of xml.matchAll(/<url>[\s\S]*?<\/url>/g)) {
       const loc = block.match(/<loc>(.*?)<\/loc>/)?.[1] || ""
