@@ -5,7 +5,7 @@ import { spaProject as project } from "@/content/spa-project"
 
 export default function SpaProjectCard({ horizontal = false }: { horizontal?: boolean }) {
   return (
-    <Link href={project.href} className={`group flex overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg ${horizontal ? "mx-auto max-w-5xl flex-col md:flex-row" : "flex-col"}`}>
+    <Link data-study="project" href={project.href} className={`group flex overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg ${horizontal ? "mx-auto max-w-5xl flex-col md:flex-row" : "flex-col"}`}>
       <div className={`flex items-center bg-[#102d29] ${horizontal ? "md:w-2/5" : ""}`}>
         <Image src={project.image} width={1200} height={630} alt="" className="w-full" />
       </div>

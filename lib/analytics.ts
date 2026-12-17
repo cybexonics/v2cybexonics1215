@@ -1,3 +1,4 @@
+import { studies, worldbox } from "@/content/case-studies"
 import { services } from "@/lib/uk-services"
 import { spaProject } from "@/content/spa-project"
 
@@ -7,6 +8,7 @@ type AnalyticsEvent =
   | "google_reviews_clicked" | "google_write_review_clicked" | "testimonial_expanded"
   | "page_view" | "app_service_view" | "portfolio_view"
   | "whatsapp_clicked" | "phone_clicked" | "email_clicked" | "get_quote_clicked"
+  | "case_study_click" | "case_study_service_click" | "case_study_enquiry_click"
   | "uk_service_case_study_click"
   | "generate_lead" | "demo_started"
   | "calculator_started" | "calculator_completed" | "meeting_booked"
@@ -50,7 +52,7 @@ export function trackEvent(name: AnalyticsEvent, reviewId?: `review-${number}`) 
 }
 
 // Never send query strings, fragments, dynamic slugs, document titles or form fields.
-const pages = new Set([...services.map(s => "/uk/" + s.slug), "/custom-software-development", "/app-development", spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
+const pages = new Set(["/case-studies", ...studies.map(s => s.href), ...services.map(s => "/uk/" + s.slug), "/custom-software-development", "/app-development", spaProject.href, "/", "/about", "/blog", "/careers", "/contact", "/india", "/uk",
   "/pricing", "/services", "/portfolio", "/privacy-policy", "/app-development-company-baramati",
   "/seo-services-baramati", "/website-development-company-baramati", "/website-for-small-business-baramati"])
 
@@ -127,10 +129,14 @@ export function trackLink(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a")
   if (!(link instanceof HTMLAnchorElement)) return
   if (services.some(s => location.pathname === "/uk/" + s.slug) &&
-      [spaProject.href, "/blog/how-we-built-worldbox-shipping-case-study"].includes(link.pathname)) {
+      studies.some(s => s.href === link.pathname)) {
     trackEvent("uk_service_case_study_click")
     return
   }
+  if (link.dataset.study === "service") return trackEvent("case_study_service_click")
+  if (link.dataset.study === "enquiry" || (location.pathname === worldbox &&
+      (link.pathname === "/contact" || link.hash === "#quote"))) return trackEvent("case_study_enquiry_click")
+  if (link.dataset.study === "project" || link.dataset.study === "collection") return trackEvent("case_study_click")
   const software = link.dataset.softwarePlacement
   const softwareEvent = software && softwareClicks.get(software)
   if (softwareEvent) {

@@ -1,108 +1,95 @@
 import { services } from "@/lib/uk-services"
-import { spaProject } from "@/content/spa-project"
+import { studies, records, lastChange } from "@/content/case-studies"
 import { getAllPosts } from "@/lib/blog"
 
 export default function sitemap() {
     const posts = getAllPosts()
 
-    const blogUrls = posts.map((post) => {
-        const lastMod = post.date && !isNaN(new Date(post.date).getTime()) ? new Date(post.date) : new Date()
-        return {
-            url: `https://www.cybexonics.com/blog/${post.slug}`,
-            lastModified: lastMod,
-            changeFrequency: "monthly",
-            priority: 0.7,
-        }
-    })
+    const site = "https://www.cybexonics.com"
+    const reserved = new Set(records.map(s => s.href))
+    const blogUrls = posts.filter(post => !reserved.has("/blog/" + post.slug)).map(post => ({
+        url: site + "/blog/" + post.slug,
+        lastModified: Number.isFinite(Date.parse(post.date)) ? post.date : undefined,
+        changeFrequency: "monthly",
+        priority: 0.7,
+    }))
 
-    return [{
+    const urls = [{
             url: "https://www.cybexonics.com",
-            lastModified: new Date(),
             changeFrequency: "daily",
             priority: 1,
         },
         {
             url: "https://www.cybexonics.com/about",
-            lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
             url: "https://www.cybexonics.com/services",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/portfolio",
-            lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
             url: "https://www.cybexonics.com/pricing",
-            lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.7,
         },
         {
             url: "https://www.cybexonics.com/careers",
-            lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.6,
         },
         {
             url: "https://www.cybexonics.com/india",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/uk",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/website-development-company-baramati",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/app-development-company-baramati",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/seo-services-baramati",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/website-for-small-business-baramati",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: "https://www.cybexonics.com/contact",
-            lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.7,
         },
         {
             url: "https://www.cybexonics.com/blog",
-            lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.8,
         },
         ...services.map(({ slug }) => ({ url: "https://www.cybexonics.com/uk/" + slug, changeFrequency: "monthly", priority: 0.8 })),
         { url: "https://www.cybexonics.com/custom-software-development", changeFrequency: "monthly", priority: 0.9 },
         { url: "https://www.cybexonics.com/app-development", changeFrequency: "monthly", priority: 0.9 },
-        { url: `https://www.cybexonics.com${spaProject.href}`, changeFrequency: "monthly", priority: 0.8 },
+        { url: site + "/case-studies", lastModified: lastChange },
+        ...studies.map(s => ({ url: site + s.href, lastModified: s.modified })),
         ...blogUrls,
     ]
+    return Array.from(new Map(urls.map(entry => [entry.url, entry])).values())
 }

@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import type { Metadata } from "next"
 import PortfolioClient from "@/components/pages/portfolio-client"
 
@@ -33,5 +34,5 @@ export const metadata: Metadata = {
 }
 
 export default function PortfolioPage() {
-  return <PortfolioClient />
+  return <PortfolioClient><StudyLinks /></PortfolioClient>
 }

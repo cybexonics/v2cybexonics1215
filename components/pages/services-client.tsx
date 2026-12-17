@@ -29,7 +29,7 @@ const breadcrumbSchema = {
   ],
 }
 
-export default function ServicesClient() {
+export default function ServicesClient({ children }: { children?: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white">
       <SchemaMarkup schema={[servicesSchema, breadcrumbSchema]} />
@@ -61,6 +61,7 @@ export default function ServicesClient() {
       {/* Services Grid */}
       <ServicesGrid showCaseStudy />
 
+      {children}
       <Footer />
     </div>
   )

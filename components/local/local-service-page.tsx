@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -1381,6 +1382,7 @@ export default function LocalServicePage({
           </div>
         </section>
 
+        {content.slug === "seo-services-baramati" && <StudyLinks category="SEO, AEO and GEO" />}
         {/* 9. Final CTA Band + NAP + Lazy-Loaded Google Maps Embed */}
         <section
           aria-labelledby="local-final-cta-heading"

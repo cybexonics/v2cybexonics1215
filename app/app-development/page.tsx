@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
@@ -232,6 +233,7 @@ export default function AppDevelopmentPage() {
             <Estimate />
           </div>
         </section>
+        <StudyLinks category="App Development" />
       </main>
       <Footer />
     </div>

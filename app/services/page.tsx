@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import type { Metadata } from "next"
 import ServicesClient from "@/components/pages/services-client"
 
@@ -33,5 +34,5 @@ export const metadata: Metadata = {
 }
 
 export default function ServicesPage() {
-  return <ServicesClient />
+  return <ServicesClient><StudyLinks /></ServicesClient>
 }

@@ -4,6 +4,6 @@ export default function robots() {
             userAgent: '*',
             allow: '/',
         },
-        sitemap: 'https://cybexonics.com/sitemap.xml',
+        sitemap: 'https://www.cybexonics.com/sitemap.xml',
     }
 }

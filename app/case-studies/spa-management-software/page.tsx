@@ -1,3 +1,6 @@
+import { notFound } from "next/navigation"
+import StudyLinks from "@/components/study-links"
+import { studies } from "@/content/case-studies"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -12,13 +15,15 @@ const description = "See how CYBEXONICS built connected Android and web apps for
 const headline = "Custom spa management software for Android and web"
 const site = "https://www.cybexonics.com"
 const url = site + project.href
+const study = studies.find(s => s.href === project.href)
 const images = [{ url: site + project.image, width: 1200, height: 630, alt: "Illustrative spa check-in and revenue screens with sample data" }]
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: url },
-  openGraph: { type: "article", url, title, description, images },
+  robots: { index: true, follow: true },
+  openGraph: { locale: "en_IN", modifiedTime: study?.modified, type: "article", url, title, description, images },
   twitter: { card: "summary_large_image", title, description, images },
 }
 
@@ -26,14 +31,14 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [["Home", site + "/"], ["Portfolio", site + "/portfolio"], [project.title, url]].map(([name, item], i) => ({
+    itemListElement: [["Home", site + "/"], ["Case studies", site + "/case-studies"], [project.title, url]].map(([name, item], i) => ({
       "@type": "ListItem", position: i + 1, name, item,
     })),
   },
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline, description, url, image: images[0].url,
+    headline, description, url, dateModified: study?.modified, inLanguage: "en-IN", image: images[0].url,
     author: { "@id": site + "/#organization" },
     publisher: { "@id": site + "/#organization" },
   },
@@ -54,6 +59,7 @@ function Demo({ placement }: { placement: "hero" | "demo" }) {
 }
 
 export default function SpaCaseStudy() {
+  if (!study) notFound()
   return (
     <div className="bg-white text-gray-900">
       <Navigation />
@@ -100,8 +106,8 @@ export default function SpaCaseStudy() {
             </section>
             <section>
               <h2 className={heading}>How we built it</h2>
-              <p className={copy}>Our <Link className="text-red-700 underline" href="/app-development">Android app development</Link> team used Kotlin and Jetpack Compose for check-in. We built the browser dashboard in React. Cloud Firestore synchronises visits across both screens, and jsPDF generates reports on the web.</p>
-              <Link href="/services#custom-software" className="mt-4 inline-block font-semibold text-red-700 underline">Explore our custom software services</Link>
+              <p className={copy}>Our <Link className="text-red-700 underline" href="/app-development" data-study="service">Android app development</Link> team used Kotlin and Jetpack Compose for check-in. We built the browser dashboard in React. Cloud Firestore synchronises visits across both screens, and jsPDF generates reports on the web.</p>
+              <Link href="/custom-software-development" data-study="service" className="mt-4 inline-block font-semibold text-red-700 underline">Explore our custom software services</Link>
             </section>
             <section>
               <h2 className={heading}>Try it with your spa’s name</h2>
@@ -119,6 +125,7 @@ export default function SpaCaseStudy() {
             <Link href={project.contact} data-spa-placement="closing" className={button + " bg-white text-red-700 hover:bg-red-50"}>Build something similar</Link>
           </section>
         </article>
+        <StudyLinks current={project.href} />
       </main>
       <Footer />
     </div>

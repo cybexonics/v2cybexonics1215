@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import Link from "next/link"
 import { UK, meta, Guide } from "../shared"
 
@@ -35,6 +36,7 @@ export default function Page() {
         ["Sales review", "Service requested, area covered and whether the enquiry was suitable. Compare totals over the same period. A search query cannot tell you which individual rang."],
       ]} />
       <section>When the problem starts after the click, <Link href="/uk/web-development">review the website and enquiry path</Link>.</section>
+      <StudyLinks category="SEO, AEO and GEO" uk />
     </UK>
   )
 }

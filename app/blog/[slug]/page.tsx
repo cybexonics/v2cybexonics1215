@@ -1,3 +1,5 @@
+import StudyLinks from "@/components/study-links"
+import { studies } from "@/content/case-studies"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import { getPostBySlug, getAllPosts, getRelatedPosts } from "@/lib/blog"
@@ -20,6 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(params.slug)
   if (!post) return {}
 
+  const study = studies.find(s => s.href === "/blog/" + post.slug)
+  const image = study?.image ?? "/og-image.jpg"
   const rawTitle = post.meta_title || post.title
   const title = rawTitle.replace(/\s*\|\s*Cybexonics\s*$/i, "").trim()
   const description = post.meta_description || post.description
@@ -27,21 +31,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    robots: { index: true, follow: true },
     alternates: {
-      canonical: `/blog/${post.slug}`,
+      canonical: `https://www.cybexonics.com/blog/${post.slug}`,
     },
     openGraph: {
       title,
       description,
       url: `/blog/${post.slug}`,
       type: "article",
+      locale: "en_IN", modifiedTime: study?.modified,
       publishedTime: post.date,
       images: [
         {
-          url: "/og-image.jpg",
+          url: image,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: study?.alt ?? post.title,
         },
       ],
     },
@@ -49,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.jpg"],
+      images: [image],
     },
   }
 }
@@ -116,17 +122,23 @@ export default async function BlogPostPage({ params }: Props) {
 
   const relatedPosts = getRelatedPosts(post.slug, post.tags)
 
+  const study = studies.find(s => s.href === "/blog/" + post.slug)
+  const org = { "@id": "https://www.cybexonics.com/#organization" }
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.meta_description || post.description,
     datePublished: post.date,
-    author: {
+    dateModified: study?.modified,
+    inLanguage: "en-IN",
+    image: study && "https://www.cybexonics.com" + study.image,
+    url: "https://www.cybexonics.com/blog/" + post.slug,
+    author: study ? org : {
       "@type": "Organization",
       name: post.author || "Cybexonics",
     },
-    publisher: {
+    publisher: study ? org : {
       "@type": "Organization",
       name: "Cybexonics",
       logo: "https://www.cybexonics.com/logo.png",
@@ -289,6 +301,11 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
 
+      {study ? <StudyLinks current={study.href} /> :
+        post.slug.includes("web-development") || post.slug.startsWith("nextjs-") ? <StudyLinks category="Website Development" /> :
+        post.slug.startsWith("seo-") ? <StudyLinks category="SEO, AEO and GEO" /> :
+        post.slug === "spa-management-software-uk" ? <StudyLinks category="App Development" /> : null}
+
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
         <section className="py-12 px-4 bg-gray-50">
@@ -322,17 +339,17 @@ export default async function BlogPostPage({ params }: Props) {
             Need Help With Your Project?
           </h2>
           <p className="text-gray-400 mb-8">
-            Get a custom quote from our team in Baramati, Pune — we respond within 4 business hours.
+            {study ? "Tell us how your team prepares a quotation today." : "Get a custom quote from our team in Baramati, Pune — we respond within 4 business hours."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/india#quote"
+              href={study ? "/contact" : "/india#quote"}
               className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-semibold transition-all duration-200"
             >
               Get Free Quote — India
             </Link>
             <Link
-              href="/uk"
+              href={study ? "/uk?service=web-development#quote" : "/uk"}
               className="border border-white/20 hover:border-white/50 text-white px-8 py-4 rounded-full font-semibold transition-all duration-200"
             >
               🇬🇧 UK Services

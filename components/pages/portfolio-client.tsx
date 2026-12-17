@@ -26,7 +26,7 @@ interface Project {
   initialLikes?: number
 }
 
-export default function PortfolioClient() {
+export default function PortfolioClient({ children }: { children?: React.ReactNode }) {
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [likedProjects, setLikedProjects] = useState<Record<string, boolean>>({})
 
@@ -425,6 +425,7 @@ export default function PortfolioClient() {
         </div>
       </section>
 
+      {children}
       <Footer />
     </div>
   )

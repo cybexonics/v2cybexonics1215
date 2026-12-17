@@ -1,3 +1,4 @@
+import StudyLinks from "@/components/study-links"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MessagesSquare, Ship, Smartphone } from "lucide-react"
@@ -200,6 +201,7 @@ export default function CustomSoftwarePage() {
           </div>
           <IdeaForm />
         </section>
+        <StudyLinks category="Custom Software" />
       </main>
       <Footer />
     </div>
