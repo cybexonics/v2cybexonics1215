@@ -188,18 +188,72 @@ function SpeedProgressRing({
 // MAIN COMPONENT
 // ==========================================
 
-export default function WhyChooseBento({ initialClocks }: { initialClocks: ReturnType<typeof currentClocks> }) {
-  const shouldReduceMotion = useReducedMotion()
-
+function LiveClocks({ initialClocks }: { initialClocks: ReturnType<typeof currentClocks> }) {
   // Track live times for UK & India without SSR hydration mismatch
   const [timeData, setTimeData] = useState(initialClocks)
   useEffect(() => {
-    const updateTimes = () => setTimeData(currentClocks())
+    let frame = 0
+    const updateTimes = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => setTimeData(currentClocks()))
+    }
     updateTimes()
-
     const timer = setInterval(updateTimes, 1000)
-    return () => clearInterval(timer)
+    return () => {
+      clearInterval(timer)
+      cancelAnimationFrame(frame)
+    }
   }, [])
+
+  return (
+    <div className="grid grid-cols-2 gap-3 mt-6">
+      {/* UK Clock */}
+      <div
+        className="p-3.5 sm:p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/5 border border-black/5 dark:border-white/5 flex flex-col justify-between"
+        aria-label={`Current time in London UK: ${timeData.ukTime}`}
+      >
+        <div className="flex items-center justify-between text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1">
+          <span className="font-medium text-slate-900 dark:text-white">UK</span>
+          <span className="flex items-center gap-1">
+            {timeData.ukHour >= 6 && timeData.ukHour < 18 ? (
+              <Sun className="w-3.5 h-3.5 text-amber-500" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-indigo-400" />
+            )}
+            <span className="text-[10px] hidden sm:inline">Europe/London</span>
+          </span>
+        </div>
+        <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
+          {timeData.ukTime}
+        </div>
+      </div>
+
+      {/* India Clock */}
+      <div
+        className="p-3.5 sm:p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/5 border border-black/5 dark:border-white/5 flex flex-col justify-between"
+        aria-label={`Current time in India: ${timeData.indiaTime}`}
+      >
+        <div className="flex items-center justify-between text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1">
+          <span className="font-medium text-slate-900 dark:text-white">India</span>
+          <span className="flex items-center gap-1">
+            {timeData.indiaHour >= 6 && timeData.indiaHour < 18 ? (
+              <Sun className="w-3.5 h-3.5 text-amber-500" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-indigo-400" />
+            )}
+            <span className="text-[10px] hidden sm:inline">Asia/Kolkata</span>
+          </span>
+        </div>
+        <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
+          {timeData.indiaTime}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function WhyChooseBento({ initialClocks }: { initialClocks: ReturnType<typeof currentClocks> }) {
+  const shouldReduceMotion = useReducedMotion()
 
   // Cursor following specular light effect on desktop
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -364,50 +418,7 @@ export default function WhyChooseBento({ initialClocks }: { initialClocks: Retur
               </p>
             </div>
 
-            {/* Clocks Container */}
-            <div className="grid grid-cols-2 gap-3 mt-6">
-              {/* UK Clock */}
-              <div
-                className="p-3.5 sm:p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/5 border border-black/5 dark:border-white/5 flex flex-col justify-between"
-                aria-label={`Current time in London UK: ${timeData.ukTime}`}
-              >
-                <div className="flex items-center justify-between text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1">
-                  <span className="font-medium text-slate-900 dark:text-white">UK</span>
-                  <span className="flex items-center gap-1">
-                    {timeData.ukHour >= 6 && timeData.ukHour < 18 ? (
-                      <Sun className="w-3.5 h-3.5 text-amber-500" />
-                    ) : (
-                      <Moon className="w-3.5 h-3.5 text-indigo-400" />
-                    )}
-                    <span className="text-[10px] hidden sm:inline">Europe/London</span>
-                  </span>
-                </div>
-                <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
-                  {timeData.ukTime}
-                </div>
-              </div>
-
-              {/* India Clock */}
-              <div
-                className="p-3.5 sm:p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/5 border border-black/5 dark:border-white/5 flex flex-col justify-between"
-                aria-label={`Current time in India: ${timeData.indiaTime}`}
-              >
-                <div className="flex items-center justify-between text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1">
-                  <span className="font-medium text-slate-900 dark:text-white">India</span>
-                  <span className="flex items-center gap-1">
-                    {timeData.indiaHour >= 6 && timeData.indiaHour < 18 ? (
-                      <Sun className="w-3.5 h-3.5 text-amber-500" />
-                    ) : (
-                      <Moon className="w-3.5 h-3.5 text-indigo-400" />
-                    )}
-                    <span className="text-[10px] hidden sm:inline">Asia/Kolkata</span>
-                  </span>
-                </div>
-                <div className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
-                  {timeData.indiaTime}
-                </div>
-              </div>
-            </div>
+            <LiveClocks initialClocks={initialClocks} />
           </motion.div>
 
           {/* ============================================================ */}
