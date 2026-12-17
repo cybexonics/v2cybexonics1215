@@ -381,7 +381,7 @@ export default function ContactClient() {
                           <h4 className="font-semibold text-lg mb-2 text-gray-900 dark:text-white">
                             Email
                           </h4>
-                          <p className="text-gray-600 dark:text-neutral-400">
+                          <p className="text-gray-600 dark:text-neutral-400 [overflow-wrap:anywhere]">
                             cybexonicsitconsultants@gmail.com
                           </p>
                         </div>
