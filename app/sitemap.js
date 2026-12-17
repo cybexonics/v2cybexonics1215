@@ -1,3 +1,4 @@
+import { services } from "@/lib/uk-services"
 import { spaProject } from "@/content/spa-project"
 import { getAllPosts } from "@/lib/blog"
 
@@ -98,6 +99,7 @@ export default function sitemap() {
             changeFrequency: "weekly",
             priority: 0.8,
         },
+        ...services.map(({ slug }) => ({ url: "https://www.cybexonics.com/uk/" + slug, changeFrequency: "monthly", priority: 0.8 })),
         { url: "https://www.cybexonics.com/custom-software-development", changeFrequency: "monthly", priority: 0.9 },
         { url: "https://www.cybexonics.com/app-development", changeFrequency: "monthly", priority: 0.9 },
         { url: `https://www.cybexonics.com${spaProject.href}`, changeFrequency: "monthly", priority: 0.8 },

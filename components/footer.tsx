@@ -16,7 +16,7 @@ export default function Footer() {
     { name: "Careers", href: "/careers" },
     { name: "Contact", href: "/contact" },
     { name: "India Office", href: "/india" },
-    { name: "UK Office", href: "/uk" },
+    { name: "UK Services", href: "/uk" },
   ]
 
   const services = [
