@@ -253,7 +253,7 @@ export default function ContactClient() {
                           value={formData.email}
                           onChange={(e) => handleChange("email", e.target.value)}
                           className="border-gray-200 dark:border-white/15 dark:bg-[#1C1C21] focus:border-red-500 focus:ring-red-500"
-                          placeholder="your.email@example.com"
+                          placeholder="Email address"
                           disabled={isSubmitting}
                         />
                       </div>

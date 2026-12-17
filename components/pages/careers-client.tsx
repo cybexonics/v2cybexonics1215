@@ -171,7 +171,7 @@ export default function CareersClient() {
                         value={formData.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                         className="border-gray-200 focus:border-red-500 focus:ring-red-500"
-                        placeholder="john.doe@example.com"
+                        placeholder="Email address"
                         disabled={isSubmitting}
                       />
                     </div>

@@ -484,7 +484,7 @@ export default function IndiaClient() {
                   </label>
                   <label className="space-y-2 text-sm text-slate-200">
                     <span>Email Address</span>
-                    <Input type="email" placeholder="amit@example.com" {...register("email")} aria-invalid={errors.email ? "true" : "false"} />
+                    <Input type="email" placeholder="Email address" {...register("email")} aria-invalid={errors.email ? "true" : "false"} />
                     {errors.email && <p className="text-xs text-red-400">{errors.email.message}</p>}
                   </label>
                 </div>
